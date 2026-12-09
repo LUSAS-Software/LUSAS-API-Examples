@@ -10,6 +10,8 @@ LUSAS Python Script (*LPython*) code (files with *.lpy extensions) can be execut
 | Geometry   | Creates points                        | 03_Point_Creation.lpy   |
 | Geometry   | Creates lines                         | 04_Line_Creation.lpy    |
 | Geometry   | Creates surfaces                      | 05_Surface_Creation.lpy |
+| Attributes | Create arbitrary section from coordinates | 11b_Create_section_from_coordinates.lpy |
+| Attributes | Create a simply supported beam       | 15_Simply_Supported_Beam.lpy      |
 | Attributes | Extracts all attributes' properties in a data grid or CSV for the user given attribute names (UI input) | 16_Extract_attribute_values.lpy |
 | Attributes | Prints the attribute type(s) for the user given attribute names (UI input) | 17_Get_attribute_type_by_name.lpy |
 | Attributes | Extract geometric properties of lines (beams) and surfaces | 18_Extract_Geometric_Properties.lpy |
@@ -18,7 +20,11 @@ LUSAS Python Script (*LPython*) code (files with *.lpy extensions) can be execut
 | Analyses   | Create Coupled Structural-Thermal Analysis        | 22_Coupled_Structural_Thermal_Analysis.lpy |
 | Results    | Get results from Elements/Nodes                   | 30_Getting_Results.lpy     |
 | Results    | Get results with Print Results Wizard             | 31_Getting_Results_PRW.lpy |
+| Results    | Create User Defined Results and Design Attributes | 32_User_Defined_Results_and_Design_Attributes.lpy |
 | Results    | Prints results along a 2D slice and calculates the total resultant and total moment. | 33_Getting_Results_2D_Slice.lpy |
+| Results    | Creates a beam/shell slice utility along the selected line(s) and extracts results. | 34_Beam_Shell_Slice_Results.lpy |
+| Dialog     | Creates user dialog with inputs       | 40_Dialogs.lpy |
+| Tools      | Extracts result images for each Result Loadcase in the model | 110_Extract_Result_Loadcases_as_Images.lpy |
 | Tools      | FCM Replace Multiple Varying with Tapered Sections | 140 FCM Replace Multiple Varying with Tapered Sections.lpy |
 
 ## 📄 Code

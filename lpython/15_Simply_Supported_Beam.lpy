@@ -1,0 +1,70 @@
+# LUSAS API (LPI) EXAMPLES
+# (https://github.com/LUSAS-Software/LUSAS-API-Examples/)
+#
+# Example:      15_Simply_Supported_Beam.py
+# Description:  Create a simply supported concrete beam.
+# Author:       Finite Element Analysis Ltd
+# 
+$ENGINE=LPython
+
+def _create_line_by_coordinates(x1, y1, z1, x2, y2, z2):
+    geometry_data = newGeometryData().setAllDefaults()
+    geometry_data.setLowerOrderGeometryType("coordinates")
+    geometry_data.setCreateMethod("straight")
+    geometry_data.addCoords(x1, y1, z1)
+    geometry_data.addCoords(x2, y2, z2)
+    return database().createLine(geometry_data).getObject("Line")
+
+
+# Throw error if a model is open and not saved
+if getDatabase().isModified():
+    raise Exception("This script will create a new model. Please save or close the current model and try again")
+
+# Initialise
+
+
+# Create a new model
+newProject("Structural", "Simple_beam_model")
+
+database().setAnalysisCategory("3D")
+database().setVerticalDir("Z")
+
+# Set units to N and m
+database().setModelUnits(getUnitSet("N,m,kg,s,C"))
+
+# Create a new line in the model
+line1 = _create_line_by_coordinates(0.0, 1.0, 0.0, 5.0, 1.0, 0.0)
+
+# Mesh
+mesh = database().createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1)
+database().updateMesh()
+
+# Rectangular section
+database().createParametricSection("Sct1").setType("Rectangular Solid").setDimensions(["B", "D"], [0.4, 0.6])
+paramSection = database().createGeometricLine("LGeo1").setFromLibrary("Utilities", "", "Sct1", 0, 0, 0)
+paramSection.setValue("elementType", "3D Thick Beam")
+paramSection.assignTo(line1)
+
+# Concrete material
+database().createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1)
+
+# Pin supports at line ends
+line_ends_objectset = newObjectSet().add([line1.getStartPoint(), line1.getEndPoint()])
+database().createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(line_ends_objectset)
+
+# Apply UDL
+database().createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1)
+
+
+# Solve and set the contour layer to show the user defined result "isCracked" with a two tone contour plot
+database().getAnalysis("Analysis 1").solve(False)
+database().openAllResults(False)
+
+# Add the contours layer to the view if it does not exist and set it to deflections
+if not view().existsContoursLayer():
+    view().insertContoursLayer()
+view().contours().setResults("Displacement", "RSLT")
+view().contours().chooseSettings(1)
+
+# Set top-left-front view (isometric)
+view().setIsometric()

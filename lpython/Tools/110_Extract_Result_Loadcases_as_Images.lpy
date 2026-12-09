@@ -1,0 +1,40 @@
+# LUSAS API (LPI) EXAMPLES
+# (https://github.com/LUSAS-Software/LUSAS-API-Examples/)
+#
+# Example:      110_Extract_Result_Loadcases_as_Images.lpy
+# Description:  Extracts result images for each Result Loadcase in the model
+# Author:       Finite Element Analysis Ltd
+# 
+$ENGINE=LPython
+
+# Set the active view window with the results and layers you want to capture in the images before running this script.
+
+
+
+# Change this to your desired output directory
+output_dir = r"C:\\my\\path\\to\\output"   
+
+
+#--------------
+# Extract images
+
+# Get all Results Loadcases (type 1 loadsets)
+results_cases = [ls for ls in database().getLoadsets("all") if ls.getTypeCode() == 1]
+
+# Set view to isometric
+view().setIsometric()
+
+# Iterate through each loadcase, set it active, and save the view as an image
+for index, loadcase in enumerate(results_cases, 1):
+    # Set the loadcase as active in the view
+    view().setActiveLoadset(loadcase)
+
+    # Set the view to scaled to fit and update it
+    view().setScaledToFit(True)
+    view().update(True)
+
+    filename = f"{loadcase.getID():02d}_{loadcase.getName()}.jpg"
+    full_path = output_dir + "\\\\" + filename
+
+    # Save the view as a JPEG image
+    view().savePicture(full_path, "JPEG", 1920, 1080)
