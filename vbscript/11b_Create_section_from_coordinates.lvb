@@ -1,0 +1,207 @@
+' LUSAS API (LPI) EXAMPLES
+' (https://github.com/LUSAS-Software/LUSAS-API-Examples/)
+'
+' Example:      11_Create_and_assign_section.vbs
+' Description:  Create an arbitrary section utility from a simple polygon.
+' Author:       Finite Element Analysis Ltd
+'
+$ENGINE=VBScript
+
+' ---------------------------------------------------------------------------
+' User input
+
+Const SECTION_NAME = "Coordinate section"
+Const TOL = 1.0E-12
+
+' Section polygon coordinates in mm:
+' - Array(x, y) points in an XY plane.
+' - The polygon must not intersect itself.
+Dim COORDINATES
+COORDINATES = Array( _
+    Array(0.0,   0.0), _
+    Array(300.0, 0.0), _
+    Array(300.0, 50.0), _
+    Array(175.0, 50.0), _
+    Array(175.0, 400.0), _
+    Array(125.0, 400.0), _
+    Array(125.0, 50.0), _
+    Array(0.0,   50.0) _
+)
+
+
+' ---------------------------------------------------------------------------
+' Polygon validation
+
+' Compare two points for equality within a tolerance.
+Function SamePoint(ByVal pointA, ByVal pointB)
+    SamePoint = _
+        Abs(CDbl(pointA(0)) - CDbl(pointB(0))) <= TOL And _
+        Abs(CDbl(pointA(1)) - CDbl(pointB(1))) <= TOL
+End Function
+
+' Calculate the signed area of a polygon defined by a list of points.
+Function SignedArea(ByVal points)
+    area2 = 0.0
+
+    For i = 0 To UBound(points)
+        nextIndex = i + 1
+
+        If nextIndex > UBound(points) Then
+            nextIndex = 0
+        End If
+
+        point1 = points(i)
+        point2 = points(nextIndex)
+
+        area2 = area2 + _
+            CDbl(point1(0)) * CDbl(point2(1)) - _
+            CDbl(point2(0)) * CDbl(point1(1))
+    Next
+
+    SignedArea = 0.5 * area2
+End Function
+
+' Clean the polygon by removing duplicate points and ensuring counter-clockwise order.
+Function CleanPolygon(ByVal rawPoints)
+    Dim points()
+    Dim cleaned()
+
+    firstIndex = LBound(rawPoints)
+    lastIndex = UBound(rawPoints)
+
+    ' Ignore a repeated closing point.
+    If lastIndex > firstIndex Then
+        If SamePoint(rawPoints(firstIndex), rawPoints(lastIndex)) Then
+            lastIndex = lastIndex - 1
+        End If
+    End If
+
+    ReDim points(lastIndex - firstIndex)
+    pointCount = 0
+
+    For i = firstIndex To lastIndex
+        point = rawPoints(i)
+        points(pointCount) = Array(CDbl(point(0)), CDbl(point(1)))
+        pointCount = pointCount + 1
+    Next
+
+    ' Remove consecutive duplicate points.
+    ReDim cleaned(pointCount - 1)
+    cleanedCount = 0
+
+    For i = 0 To pointCount - 1
+        point = points(i)
+
+        If cleanedCount = 0 Then
+            cleaned(cleanedCount) = point
+            cleanedCount = cleanedCount + 1
+        ElseIf Not SamePoint(point, cleaned(cleanedCount - 1)) Then
+            cleaned(cleanedCount) = point
+            cleanedCount = cleanedCount + 1
+        End If
+    Next
+
+    ' Remove a repeated closing point created during cleaning.
+    If cleanedCount > 1 Then
+        If SamePoint(cleaned(0), cleaned(cleanedCount - 1)) Then
+            cleanedCount = cleanedCount - 1
+        End If
+    End If
+
+    If cleanedCount < 3 Then
+        AfxMsgBox "The polygon has zero area."
+        Err.Raise vbObjectError + 1000, _
+                  "CleanPolygon", _
+                  "The polygon has zero area."
+    End If
+
+    ReDim Preserve cleaned(cleanedCount - 1)
+
+    area = SignedArea(cleaned)
+
+    If Abs(area) <= TOL Then
+        AfxMsgBox "The polygon has zero area."
+        Err.Raise vbObjectError + 1001, _
+                  "CleanPolygon", _
+                  "The polygon has zero area."
+    End If
+
+    ' Surface creation assumes counter-clockwise point order.
+    If area < 0.0 Then
+        j = cleanedCount - 1
+
+        For i = 0 To (cleanedCount \ 2) - 1
+            temporaryPoint = cleaned(i)
+            cleaned(i) = cleaned(j)
+            cleaned(j) = temporaryPoint
+            j = j - 1
+        Next
+    End If
+
+    CleanPolygon = cleaned
+End Function
+
+
+' ---------------------------------------------------------------------------
+' LUSAS model creation
+
+Set modelDB = db()
+points = CleanPolygon(COORDINATES)
+
+' Open an Arbitrary Sections Property Calculator database.
+Set aspcDB = newASPCDatabase()
+
+' Set units to N, mm, t, s and C.
+Call aspcDB.setModelUnits(getUnitSet("N,mm,t,s,C"))
+
+' Create the cross-section surface.
+Set myGeometryData = newGeometryData().setAllDefaults()
+Call myGeometryData.setLowerOrderGeometryType("coordinates")
+Call myGeometryData.setCreateMethod("coons")
+
+For Each sectionPoint In points
+    Call myGeometryData.addCoords( _
+        CDbl(sectionPoint(0)), _
+        CDbl(sectionPoint(1)), _
+        0.0 _
+    )
+Next
+
+Set created = aspcDB.createSurface(myGeometryData)
+
+' Check the created surface.
+If created.count("Surface") <> 1 Then
+    aspcDB.close
+    AfxMsgBox "LUSAS could not create the cross-sectional surface."
+
+    Err.Raise vbObjectError + 1002, _
+              "CreateSurface", _
+              "LUSAS could not create the cross-sectional surface."
+End If
+
+' Create the arbitrary-section utility in the original model.
+Set arbitrarySection = modelDB.createArbitrarySection(SECTION_NAME)
+Call arbitrarySection.fromDatabase(aspcDB)
+Call aspcDB.close()
+
+' Obtain the calculated section properties.
+propertyNames = arbitrarySection.getSectionPropertyNames()
+propertyValues = arbitrarySection.getSectionProperties()
+
+Set textWindow = getTextWindow()
+
+Call textWindow.writeLine("--------------------------------", 54)
+Call textWindow.writeLine("Arbitrary section: " & SECTION_NAME, 54)
+Call textWindow.writeLine( _
+    "Section points: " & CStr(UBound(points) - LBound(points) + 1), _
+    54 _
+)
+Call textWindow.writeLine("Calculated section properties:", 54)
+
+For propertyIndex = LBound(propertyNames) To UBound(propertyNames)
+    Call textWindow.writeLine( _
+        "  " & CStr(propertyNames(propertyIndex)) & _
+        " = " & CStr(propertyValues(propertyIndex)), _
+        54 _
+    )
+Next

@@ -1,0 +1,44 @@
+' LUSAS API (LPI) EXAMPLES
+' (https://github.com/LUSAS-Software/LUSAS-API-Examples/)
+'
+' Example:      110_Extract_Result_Loadcases_as_Images.lvb
+' Description:  Extracts result images for each Result Loadcase in the model
+' Author:       Finite Element Analysis Ltd
+' 
+$ENGINE=VBScript
+
+' Set the active view window with the results and layers you want to capture in the images before running this script.
+
+
+' Change this to your desired output directory
+outputDir = "C:\my\path\to\output"
+
+
+'--------------
+' Extract images
+
+' Set view to isometric
+Call view().setIsometric()
+
+' Get all loadsets
+loadsets = db().getLoadsets("all")
+
+' Iterate through each loadset, set it active, and save the view as an image
+For Each loadset In loadsets
+    ' Only process Result Loadcases (Type 1)
+    If loadset.getTypeCode() = 1 Then
+
+        ' Set active loadset
+        Call view().setActiveLoadset(loadset)
+
+        ' Scale to fit and refresh
+        Call view().setScaledToFit(True)
+        Call view().update(True)
+
+        fileName = Right("00" & CStr(loadset.getID()), 2) & "_" & loadset.getName() & ".jpg"
+        fullPath = outputDir & "\" & fileName
+
+        ' Save image
+        Call view().savePicture(fullPath, "JPEG", 1920, 1080)
+    End If
+Next

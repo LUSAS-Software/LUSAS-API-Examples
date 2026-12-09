@@ -1,0 +1,55 @@
+' LUSAS API (LPI) EXAMPLES
+' (https://github.com/LUSAS-Software/LUSAS-API-Examples/)
+'
+' Example:      40_Dialogs.lvb
+' Description:  Creates user dialog 4 rows / 1 column
+'               The data introduced in the dialog is used as parameters of the functions sliceHorizontal and slice Vertical
+'               If OK is pressed in the dialog, slices are generated 
+' Author:       Finite Element Analysis Ltd
+' 
+$ENGINE=VBScript
+
+title = "LUSAS 3D Section Slice"
+noParameters = 3
+ncol = 0
+redim columnLabels(ncol)
+columnLabels(0) = "Column 1"
+redim rowLabels(noParameters)
+rowLabels(0)  = "Direction (H)oriz or (V)ertical"
+rowLabels(1)  = "Start"
+rowLabels(2)  = "Finish"
+rowLabels(3)  = "Interval"
+
+' Parameters is a 2D list with one column and four rows
+redim parameters(ncol, noParameters)
+' Populate with default values for each row of the column
+parameters(0, 0)  = "H"
+parameters(0, 1)  = "0"
+parameters(0, 2)  = "100"
+parameters(0, 3)  = "25"
+
+okPressed = createSimpleDialog(title, rowLabels, columnLabels, parameters)
+
+' If OK was pressed then attempt to cut slices
+if okPressed then
+    ' extract input
+    direct= parameters(0,0)
+    start = parameters(0,1)
+    finish= parameters(0,2)
+    inc   = parameters(0,3)
+    ' check for errors
+    if inc <= 0 then
+        call AfxMsgBox("Error increment must be +ve")
+    else
+        ' slice model
+        for val = start to finish step inc
+            if InStr(1,direct,"H",1) > 0 then
+               call database.sliceHorizontal(val)
+            else
+               call database.sliceVertical(val)
+            end if
+        next
+    end if
+else
+    call textWin.writeLine("Dialog cancelled. No slices generated.", 54)
+end if

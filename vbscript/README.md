@@ -14,6 +14,7 @@ Visual Basic Script (*VBScript*) code (files with *.vb or *.lvb extensions) can 
 | Geometry   | Use ObjectSets (Database, Groups, Selection etc) to filter features (points, lines, surface, nodes, elements etc) | 07_ObjectSets.lvb |
 | Attributes | Create/assign meshes                  | 10_Create_and_assign_mesh.lvb     |
 | Attributes | Create/assign sections                | 11_Create_and_assign_section.lvb  |
+| Attributes | Create arbitrary section from coordinates | 11b_Create_section_from_coordinates.lvb |
 | Attributes | Create/assign materials               | 12_Create_and_assign_material.lvb |
 | Attributes | Create/assign supports                | 13_Create_and_assign_supports.lvb |
 | Attributes | Create/assign loads                   | 14_Create_and_assign_loads.lvb    |
@@ -28,6 +29,9 @@ Visual Basic Script (*VBScript*) code (files with *.vb or *.lvb extensions) can 
 | Results    | Get results with Print Results Wizard      | 31_Getting_Results_PRW.lvb |
 | Results    | Create User Defined Results and Design Attributes | 32_User_Defined_Results_and_Design_Attributes.lvb |
 | Results    | Prints results along a 2D slice and calculates the total resultant and total moment. | 33_Getting_Results_2D_Slice.lvb |
+| Results    | Creates a beam/shell slice utility along the selected line(s) and extracts results. | 34_Beam_Shell_Slice_Results.lvb |
+| Dialog     | Creates user dialog with inputs | 40_Dialogs.lvb |
+| Tools      | Extracts result images for each Result Loadcase in the model | 110_Extract_Result_Loadcases_as_Images.lvb |
 
 More examples can be found in your LUSAS installation folder at `<lusas_installation_path>\Programs\scripts\LPIExamples`.
 
