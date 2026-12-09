@@ -17,10 +17,13 @@ It is recommended that beginners start from the [`Jupyter Notebook`](../jupyter_
 | Geometry   | Use ObjectSets (Database, Groups, Selection etc) to filter features (points, lines, surface, nodes, elements etc) | 07_ObjectSets.py |
 | Attributes | Create/assign meshes                 | 10_Create_and_assign_mesh.py     |
 | Attributes | Create/assign sections               | 11_Create_and_assign_section.py  |
+| Attributes | Create arbitrary section from coordinates | 11b_Create_section_from_coordinates.py |
 | Attributes | Create/assign materials              | 12_Create_and_assign_material.py |
 | Attributes | Create/assign supports               | 13_Create_and_assign_supports.py |
 | Attributes | Create/assign loads                  | 14_Create_and_assign_loads.py    |
 | Attributes | Create a simply supported beam       | 15_Simply_Supported_Beam.py      |
+| Attributes | Extracts all attributes' properties in a data grid or CSV for the user given attribute names (UI input) | 16_Extract_attribute_values.py |
+| Attributes | Prints the attribute type(s) for the user given attribute names (UI input) | 17_Get_attribute_type_by_name.py |
 | Attributes | Extract geometric properties of lines (beams) and surfaces | 18_Extract_Geometric_Properties.py |
 | Analyses   | Create/solve analyses and loadcases  | 20_Create_and_Run_Analyses_and_Loadcases.py |
 | Analyses   | Create Combinations and Envelopes    | 21_Create_Combinations_and_Envelopes.py |
@@ -29,6 +32,10 @@ It is recommended that beginners start from the [`Jupyter Notebook`](../jupyter_
 | Results    | Get results with Print Results Wizard             | 31_Getting_Results_PRW.py |
 | Results    | Create User Defined Results and Design Attributes | 32_User_Defined_Results_and_Design_Attributes.py |
 | Results    | Prints results along a 2D slice and calculates the total resultant and total moment. | 33_Getting_Results_2D_Slice.py |
+| Results    | Creates a beam/shell slice utility along the selected line(s) and extracts results. | 34_Beam_Shell_Slice_Results.py |
+| Dialog     | Creates user dialog with inputs | 40_Dialogs.py |
+| Tools      | Monitors the output log of a solving analysis | 102 Solver Output Monitoring.py |
+| Tools      | Extracts result images for each Result Loadcase in the model | 110_Extract_Result_Loadcases_as_Images.py |
 | Tools      | FCM Replace Multiple Varying with Tapered Sections | 140 FCM Replace Multiple Varying with Tapered Sections.py |
 
 Additional examples are included in the [`Parametric_Models`](./Parametric_Models/) folder.
