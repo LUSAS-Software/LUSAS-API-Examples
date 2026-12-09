@@ -122,7 +122,7 @@ import subprocess; subprocess.Popen(["py", r"C:\path_to_my_script\myScript.py"],
 ```
 
 **Menu item**:
-1. Navigate to `%userprofile%\Documents\Lusas230\UserScripts` and edit the `UserMenu.vbs` or create a new if it does not exist.
+1. Navigate to `%userprofile%\Documents\Lusas240\UserScripts` and edit the `UserMenu.vbs` or create a new if it does not exist.
 2. This script will modify the LUSAS menu and the code should look like the following example:
 ```VBScript
 $ENGINE=VBSCRIPT

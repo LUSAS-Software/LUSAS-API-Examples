@@ -85,7 +85,7 @@ You can add your scripts in LUSAS toolbar or menu through the following steps.
 The above commands assume that the Modeller's command bar language is set to VBScript (default).
 
 **Menu item**:
-1. Navigate to `%userprofile%\Documents\Lusas230\UserScripts` and edit the `UserMenu.vbs` or create a new if it does not exist.
+1. Navigate to `%userprofile%\Documents\Lusas240\UserScripts` and edit the `UserMenu.vbs` or create a new if it does not exist.
 2. This script will modify the LUSAS menu and the code should look like the following example:
 ```VBScript
 $ENGINE=VBSCRIPT
@@ -121,4 +121,4 @@ To associate the lvb extension with *VBScript*, follow these steps:
 
 ## 🔗 Relevant Links
 
-- [LUSAS LPI Customisation and Automation Guide](https://www.lusas.com/user_area/documentation/V23_0/LPI%20Customisation%20and%20Automation%20Guide.pdf) (LPI & VBS)
+- [LUSAS LPI Customisation and Automation Guide](https://www.lusas.com/user_area/documentation/V24_0/LPI%20Customisation%20and%20Automation%20Guide.pdf) (LPI & VBS)

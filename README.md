@@ -4,10 +4,10 @@
 
 This repository provides practical and minimal examples of using the LUSAS Programming Interface (LPI) in Python, VBScript, Jupyter, and C#.
 
-These examples are tailored for **LUSAS v23.0** (see repository branches for other versions).
+These examples are tailored for **LUSAS v24.0** (see repository branches for other versions).
 
 The full LPI documentation can be found inside the LUSAS installation folder at:
-`C:\Program Files (x86)\LUSAS230\Programs (x86)\LPIHelp\lpi.html`
+`C:\Program Files (x86)\LUSAS240\Programs (x86)\LPIHelp\lpi.html`
 
 
 ## What is LUSAS?

@@ -2,7 +2,7 @@
 # Copyright Finite Element Analysis Ltd #
 #########################################
 
-# This file provides LPI documentation for LUSAS Modeller v23.0 in a form that editors can use to
+# This file provides LPI documentation for LUSAS Modeller v24.0 in a form that editors can use to
 # generate IntelliSense style code completion and documentation
 
 
@@ -135,7 +135,7 @@ class IFUnitSet(IFDispatch):
 
 	def getEnergyLongName(self) -> str:
 		r"""
-		return the long energy unit name (e.g. 'meters') with which this object was created 
+		return the long energy unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -162,7 +162,7 @@ class IFUnitSet(IFDispatch):
 
 	def getForceLongName(self) -> str:
 		r"""
-		return the long force unit name (e.g. 'meters') with which this object was created 
+		return the long force unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -189,7 +189,7 @@ class IFUnitSet(IFDispatch):
 
 	def getLengthLongName(self) -> str:
 		r"""
-		return the long length unit name (e.g. 'meters') with which this object was created 
+		return the long length unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -216,7 +216,7 @@ class IFUnitSet(IFDispatch):
 
 	def getMassLongName(self) -> str:
 		r"""
-		return the long mass unit name (e.g. 'meters') with which this object was created 
+		return the long mass unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -243,7 +243,7 @@ class IFUnitSet(IFDispatch):
 
 	def getTimeLongName(self) -> str:
 		r"""
-		return the long time unit name (e.g. 'meters') with which this object was created 
+		return the long time unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -270,7 +270,7 @@ class IFUnitSet(IFDispatch):
 
 	def getTemperatureLongName(self) -> str:
 		r"""
-		return the long temperature unit name (e.g. 'meters') with which this object was created 
+		return the long temperature unit name (e.g. 'metres') with which this object was created 
 		Returns:
 			str: the returned name
 		"""
@@ -1762,11 +1762,11 @@ class IFPolylineDefn(IFDispatch):
 
 	def setFacetData(self, minTotalNumber, minNumberPerLine, maxSeparation, maxAngleDegrees, maxFacetLength) -> int:
 		r"""
-		Set up the tendon faceting data 
+		Set up the polyline faceting data 
 		Params:
-			minTotalNumber (int): minimum total number of facets for the whole tendon
-			minNumberPerLine (int): minimum number of facets for any defining line of the tendon
-			maxSeparation (float): maximum allowable separation from any facet to the true tendon shape
+			minTotalNumber (int): minimum total number of facets for the whole polyline
+			minNumberPerLine (int): minimum number of facets for any defining line of the polyline
+			maxSeparation (float): maximum allowable separation from any facet to the true polyline shape
 			maxAngleDegrees (float): maximum allowable angular change between any adjacent facets
 			maxFacetLength (float): maximum allowable facet length
 		Returns:
@@ -1777,11 +1777,11 @@ class IFPolylineDefn(IFDispatch):
 
 	def getFacetData(self, minTotalNumber, minNumberPerLine, maxSeparation, maxAngleDegrees, maxFacetLength) -> None:
 		r"""
-		Return the current tendon faceting data 
+		Return the current polyline faceting data 
 		Params:
-			minTotalNumber (int): minimum total number of facets for the whole tendon
-			minNumberPerLine (int): minimum number of facets for any defining line of the tendon
-			maxSeparation (float): maximum allowable separation from any facet to the true tendon shape
+			minTotalNumber (int): minimum total number of facets for the whole polyline
+			minNumberPerLine (int): minimum number of facets for any defining line of the polyline
+			maxSeparation (float): maximum allowable separation from any facet to the true polyline shape
 			maxAngleDegrees (float): maximum allowable angular change between any adjacent facets
 			maxFacetLength (float): maximum allowable facet length
 		Returns:
@@ -1839,7 +1839,7 @@ class IFPolylineDefn(IFDispatch):
 
 	def makeSymmetric(self, xPerp, yPerp, zPerp, atEnd) -> None:
 		r"""
-		Mirror the tendon profile given the perpendicular to the plane and flag indicating either the start to end of the profile 
+		Mirror the polyline given the perpendicular to the plane and flag indicating either the start to end of the profile 
 		Params:
 			xPerp (float): 
 			yPerp (float): 
@@ -1880,7 +1880,7 @@ class IFPolylineDefn(IFDispatch):
 
 	def addStraightV(self, xStart, yStart, zStart, xEnd, yEnd, zEnd) -> int:
 		r"""
-		Add straight line to tendon 
+		Add straight line to polyline 
 		Params:
 			xStart (float): 
 			yStart (float): 
@@ -1890,6 +1890,37 @@ class IFPolylineDefn(IFDispatch):
 			zEnd (float): 
 		Returns:
 			int: 
+		"""
+		pass
+
+
+	def startSplineCrds(self) -> IFPolylineDefn:
+		r"""
+		Declare the start of a spline line by fitting for this polyline 
+		Returns:
+			IFPolylineDefn: 
+		"""
+		pass
+
+
+	def endSplineCrds(self) -> IFPolylineDefn:
+		r"""
+		Declare the end of a spline line by fitting for this polyline 
+		Returns:
+			IFPolylineDefn: 
+		"""
+		pass
+
+
+	def addSplineFitCrds(self, x, y, z) -> IFPolylineDefn:
+		r"""
+		Add a spline fitting point 
+		Params:
+			x (float): 
+			y (float): 
+			z (float): 
+		Returns:
+			IFPolylineDefn: 
 		"""
 		pass
 
@@ -2089,6 +2120,56 @@ class IFPolylineDefn(IFDispatch):
 		pass
 
 
+	def getNormalisedCoord(self, pCoords, pCoordsOnLine, nrmcrd) -> int:
+		r"""
+		project the given coords on to this polyline and return the coords on the polyline and the normalised distance of the point along this polyline 
+		Params:
+			pCoords (array of float): An array of 3 real numbers, representing 3d coordinates. of point to project on to this polyline
+			pCoordsOnLine (array of float): An array of 3 real numbers, representing 3d coordinates. of the point on this polyline
+			nrmcrd (array of float): An array of 3 real numbers, representing 3d coordinates. normalised coords of the point along this polyline 0 -> 1
+		Returns:
+			int: on exit, 0 = success, -1 = no projection, all other values = error
+		"""
+		pass
+
+
+	def intersectPlane(self, pCoords1, pCoords2, pCoords3, pIntersections, coincidentPointTol=None) -> int:
+		r"""
+		intersect a plane defined by 3 points with this polyline and return an array of coordinates 
+		Params:
+			pCoords1 (array of float): An array of 3 real numbers, representing 3d coordinates. first of any 3 coords defining the plane to intersect
+			pCoords2 (array of float): An array of 3 real numbers, representing 3d coordinates. second
+			pCoords3 (array of float): An array of 3 real numbers, representing 3d coordinates. third
+			pIntersections (array of float): An array of 3 real numbers, representing 3d coordinates. of the intersection points on this polyline
+			coincidentPointTol (float, optional): default 0.0,  minimum allowable distance between solutions
+		Returns:
+			int: on exit, 0 = success, -1 = no intersections, all other values = error
+		"""
+		pass
+
+
+	def extendStart(self, distance) -> int:
+		r"""
+		extend the start of this polyline by the given distance 
+		Params:
+			distance (float): distance to extend by
+		Returns:
+			int: on exit, 0 = success, all other values = error
+		"""
+		pass
+
+
+	def extendEnd(self, distance) -> int:
+		r"""
+		extend the end of this polyline by the given distance 
+		Params:
+			distance (float): distance to extend by
+		Returns:
+			int: on exit, 0 = success, all other values = error
+		"""
+		pass
+
+
 class IFProject(IFDispatch):
 	"""
 	Methods available on Project object 
@@ -2127,7 +2208,7 @@ class IFProject(IFDispatch):
 
 	def getSubModels(self) -> list[IFDatabase]:
 		r"""
-		Return an array of all sub-models in this project 
+		Return an array of all sub-models in this project (the governing model will not be included). 
 		Returns:
 			array of IFDatabase objects: 
 		"""
@@ -2369,7 +2450,7 @@ class IFReportChapter(IFDispatch):
 		pass
 
 
-	def addLoadcase(self, ID, resFile=None, eigen=None, harm=None) -> None:
+	def addLoadcase(self, ID, resFile=None, eigen=None, harm=None, calcOption=None) -> None:
 		r"""
 		Adds a loadcase to be reported upon 
 		Params:
@@ -2377,6 +2458,7 @@ class IFReportChapter(IFDispatch):
 			resFile (int, optional): default = 0
 			eigen (int, optional): default = -1
 			harm (int, optional): default = -1
+			calcOption (int, optional): default = -1. Max=0, Min=1 for smart combs and envelopes
 		Returns:
 			None: 
 		"""
@@ -3294,6 +3376,24 @@ class IFAttribute(IFDispatch):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFAttribute:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m"
+		Returns:
+			IFAttribute: 
+		"""
+		pass
+
+
 	def getValueNames(self) -> list[str]:
 		r"""
 		Allows user to inquire the names of values which are valid to be used in IFAttribute.setValue and IFAttribute.getValue The return value is an array of strings, each of which is a valid value name. 
@@ -3394,7 +3494,7 @@ class IFAttribute(IFDispatch):
 
 	def getID(self) -> int:
 		r"""
-		Returns the unique ID of this attribute IDs are program-generated and quite separate from names which the user can change 
+		Returns the unique ID of this attribute. IDs are program-generated and quite separate from names (which are strings). IDs can be seen in the user interface, and can be changed by the user, by renumbering attributes. 
 		Returns:
 			int: the ID
 		"""
@@ -4662,6 +4762,17 @@ class IFAssignment(IFDispatch):
 		pass
 
 
+	def setSwitchAsgnType(self, type) -> IFAssignment:
+		r"""
+		set the activate/deactivare/drained/undrained assignment type, for joint material assignment to rigid end zone joints 
+		Params:
+			type (str): assignment type "normal" or "interface"
+		Returns:
+			IFAssignment: 
+		"""
+		pass
+
+
 	def isEndZoneJointMatlAssignment(self) -> int:
 		r"""
 		Return 0 - the assignment is not an end zone joint material assignment 1 - the assignment is the line start, end zone joint material assignment 2 - the assignment is the line end, end zone joint material assignment 3 - the assignment is both the line start and end, end zone joint material assignment 
@@ -5126,6 +5237,24 @@ class IFControl(IFDispatch):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFControl:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mmÂ²/m"
+		Returns:
+			IFControl: 
+		"""
+		pass
+
+
 	def getValue(self, varName, row=None, units=None) -> object:
 		r"""
 		Returns the value of a named variable within this control In order to find the list of valid named variables, use IFControl.getValueNames. In order to find out what type of variable will be returned, use IFControl.getValueType If an IFUnitSet object (or its name) is given, the value will be returned in those units. Otherwise it will be returned in the database's current unit system. See IFControl.countRows for a description of the optional row argument.
@@ -5286,7 +5415,7 @@ class IFLoadset(IFDispatch):
 
 	def getTypeCode(self) -> int:
 		r"""
-		Returns a code indicating the type of this loadset from the following table 0: Loadcase (IFLoadcase) 1: Results Loadcase (IFResultsLoadset) 2: Basic combination (IFBasicCombination) 3: Envelope (IFEnvelope) 4: Fatigue Loadcase (IFFatigue) 5: IMD Loadcase (IFIMD) 6: Smart Combination (IFSmartCombination) 7: Standard Load Curve (IFLoadCurve) 8: Variation Load Curve (IFLoadCurve) 9: Table Load Curve (IFLoadCurve) 11: Target Value Loadcase (IFLoadsetTargetValues) 12: Cable Tuning Loadcase (IFCableTuningResults) 13: DMI Influence Results Loadcase 14: Target Values Loadcase 15: Non-Linear Cable Tuning Loadcase 16: RC Design Results Container (IFRCDesignResultsContainer) 17: Slab Design Results Container (IFSlabDesignResultsContainer) 18: Results Container (IFLoadsetResultsContainer) 
+		Returns a code indicating the type of this loadset from the following table 0: Loadcase (IFLoadcase) 1: Results Loadcase (IFResultsLoadset) 2: Basic combination (IFBasicCombination) 3: Envelope Legacy (IFEnvelope) 4: Fatigue Loadcase (IFFatigue) 5: IMD Loadcase (IFIMD) 6: Smart Combination Legacy (IFSmartCombination) 7: Standard Load Curve (IFLoadCurve) 8: Variation Load Curve (IFLoadCurve) 9: Table Load Curve (IFLoadCurve) 11: Target Value Loadcase (IFLoadsetTargetValues) 12: Cable Tuning Loadcase (IFCableTuningResults) 13: DMI Influence Results Loadcase 14: Target Values Loadcase 15: Non-Linear Cable Tuning Loadcase 16: RC Design Results Container (IFRCDesignResultsContainer) 17: Slab Design Results Container (IFSlabDesignResultsContainer) 18: Results Container (IFLoadsetResultsContainer) 19: TLO Envelope (IFTLOEnvelope) 20 TLO Visualisation Loadcase 21 Prestress results loadcase 22 Envelope (IFEnvelopeMinMax) 23 Smart Combination (IFSmartCombinationMinMax) 
 		Returns:
 			int: The returned type
 		"""
@@ -5327,6 +5456,15 @@ class IFLoadset(IFDispatch):
 		Returns true if this loadset is fully valid for post processing. For a simple loadcase, this function is exactly the same as IFLoadset.hasResults, but a combination or envelope will return false if some results are missing (i.e. some results file(s) loaded, and some not loaded)  
 		Returns:
 			bool: indicates whether this loadcase is fully valid for post processing
+		"""
+		pass
+
+
+	def hasAmbiguousResults(self) -> bool:
+		r"""
+		Returns true if this loadset has ambiguous results. In a simple linear static analysis, there is a one-to-one relationship between IFLoadcase and IFResultsLoadset and thus it is always clear (for any given IFLoadcase) which results correspond. But in a nonlinear, transient, eigenvalue or Fourier analysis, each IFLoadcase can produce several results, implemented as several IFResultsLoadset objects. Also, when an IFLoadcase has prestress tendon assignments, it produces several kinds of results including primary and secondary effects This is important when including an IFLoadcase in a combination or envelope or similar. IFLoadset objects that are ambiguous, for results purposes, cannot be included in such containers. This function allows you to determine whether this loadset has a single result, or multiple results. When called on a container (e.g. envelope or combination), the answer is true if ANY of the members of the container have ambiguous results 
+		Returns:
+			bool: indicates whether this loadcase is ambiguous for results
 		"""
 		pass
 
@@ -5503,6 +5641,24 @@ class IFLoadset(IFDispatch):
 			time (int, optional): time component of the new value (default 0.0)
 			temperature (int, optional): temperature component of the new value (default 0.0)
 			perUnitLength (int, optional): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m" (default 0.0)
+		Returns:
+			IFLoadset: 
+		"""
+		pass
+
+
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFLoadset:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mmÂ²/m"
 		Returns:
 			IFLoadset: 
 		"""
@@ -5720,7 +5876,16 @@ class IFLoadset(IFDispatch):
 
 	def showOutOfDateWarning(self) -> bool:
 		r"""
-		return true if this loadset is out of date (with respect to currently loaded results) unlike IFAnalysisBaseClass.needsSolving, this function returns false if results are not loaded (const FInfluenceInterface* pAssign = NULL) const = 0; 
+		return true if this loadset is out of date (with respect to currently loaded results) unlike IFAnalysisBaseClass.needsSolving, this function returns false if results are not loaded 
+		Returns:
+			bool: 
+		"""
+		pass
+
+
+	def needsAssociatedCalcOption(self) -> bool:
+		r"""
+		Indicates if the loadset requires an additional calculation option Max or Min. This is used for smart combinations and envelopes from v24 onwards. Note that it will also apply to basic combinations that contain either of envelopes or smart combinations 
 		Returns:
 			bool: 
 		"""
@@ -8548,17 +8713,17 @@ class IFGraphBase(IFDispatch):
 		pass
 
 
-	def createResultsHistoryNodal(self, entity, component, arg3, arg4, arg5=None) -> IFDataset:
+	def createResultsHistoryNodal2(self, entity, component, arg3, arg4, arg5=None) -> list[IFDataset]:
 		r"""
-		 
+		Draws a time history graph of a result at a node 
 		Params:
 			entity (str): Results entity i.e. "Force/Moment - Thick Shell" etc..
 			component (str): Sx, Sy, Sxy, etc.. See element reference manual for details.
-			arg3 (str): 
-			arg4 (str): 
-			arg5 (str, optional): 
+			arg3 (str): if plotting slideline/thermal results this is the dataset type, else this is how you want multiple nodes to be plotted "Sum", "Average" or "Multiple"
+			arg4 (str): if plotting slideline/thermal results this is this is how you want multiple nodes to be plotted "Sum", "Average" or "Multiple", else this is the list of nodes you want to plot
+			arg5 (str, optional): if plotting slideline/thermal results this is the list of nodes you want to plot, else leave this argument blank
 		Returns:
-			IFDataset: returns dataset just created
+			array of IFDataset objects: returns dataset just created
 		"""
 		pass
 
@@ -8717,11 +8882,12 @@ class IFGraphBase(IFDispatch):
 		pass
 
 
-	def createFromPrestress(self, assignments) -> list[IFDataset]:
+	def createFromPrestress(self, assignments, loadcases=None) -> list[IFDataset]:
 		r"""
-		 
+		Creates graphs of prestress loading A graph is produced for each chosen assignment, for each loadcase in that assignment The graph can optionally be limited to include only given loadcase(s) 
 		Params:
 			assignments (array of ints): 
+			loadcases (array of loadcases, optional): Loadcase(s) of interest
 		Returns:
 			array of IFDataset objects: The datasets just created in array format
 		"""
@@ -9264,6 +9430,39 @@ class IFGraphBase(IFDispatch):
 		pass
 
 
+	def setUnits(self, units) -> None:
+		r"""
+		Sets the units of any results that will be displayed If IFUnitSet: Nothing or the string "Model units" are used the model units will be used 
+		Params:
+			units (str or IFUnitSet): Unit set to use.
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setTimescaleUnits(self, units) -> None:
+		r"""
+		Sets the units of any timescale that will be displayed If IFUnitSet: Nothing or the string "Model units" are used the model units will be used 
+		Params:
+			units (str): Timescale unit to use.
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setLocation(self, location) -> None:
+		r"""
+		Sets the location "node" "element" or "Gauss"/"internal" from where the results are to be obtained 
+		Params:
+			location (str): name of the location
+		Returns:
+			None: 
+		"""
+		pass
+
+
 class IFGraphWizardCurve(IFDispatch):
 	"""
 	Data that are associated with the curves in the graph wizard attribute 
@@ -9675,13 +9874,30 @@ class IFResultsComponentSet(IFDispatch):
 
 	def getLocalResultsInElement(self, componentNumber, element, x, y, z, units) -> float:
 		r"""
-		will return results at the given location, by interpolating between nearest Gauss points / nodes 
+		Will return results at the given location, by interpolating between nearest Gauss points / nodes (note: this routine has only been implemented for beam elements at present) 
 		Params:
 			componentNumber (int): number of component (as returned by IFResultsComponentSet.getComponentNumber())
 			element (IFElement): Element at which results are required
-			x (float): local coord in element
-			y (float): local coord in element
-			z (float): local coord in element
+			x (float): parametric from 0 to 1 along length
+			y (float): model units offset within section
+			z (float): model units offset within section
+			units (IFUnitSet): The units in which results are required
+		Returns:
+			float: Results value
+		"""
+		pass
+
+
+	def getLocalResultsInFeature(self, componentNumber, element, x, y, z, excludeRigid, units) -> float:
+		r"""
+		Will return results at the given location, by interpolating between nearest Gauss points / nodes (note: this routine has only been implemented for beam elements at present) 
+		Params:
+			componentNumber (int): number of component (as returned by IFResultsComponentSet.getComponentNumber())
+			element (IFGeometry): Feature at which results are required
+			x (float): parametric from 0 to 1 along length
+			y (float): model units offset within section
+			z (float): model units offset within section
+			excludeRigid (bool): if true then distances exclude the rigid end zones of lines
 			units (IFUnitSet): The units in which results are required
 		Returns:
 			float: Results value
@@ -9691,7 +9907,7 @@ class IFResultsComponentSet(IFDispatch):
 
 	def isValidValue(self, value) -> list[float]:
 		r"""
-		returns true if the given value is valid. The answer will be false if (for example) you asked for a reaction of an unsupported node, or if you ask for a value from an element that is not in the set of elements showing results, if if you ask for a value of a user defined result that cannot be evaluated (e.g. divide by zero). In practice, this concept is represented using the system parameter DBL_MIN - the smallest positive value that the architecture can represent 
+		returns true if the given value is valid. The answer will be false if (for example) you asked for a reaction of an unsupported node, or if you ask for a value from an element that is not in the set of elements showing results, if you ask for a value of a user defined result that cannot be evaluated (e.g. divide by zero). In practice, this concept is represented using the system parameter DBL_MIN - the smallest positive value that the architecture can represent 
 		Params:
 			value (float): a value returned by any of the get...Results() methods of this object
 		Returns:
@@ -9745,12 +9961,12 @@ class IFResultsComponentSet(IFDispatch):
 
 	def getGraphSliceData(self, componentNumber, pLine, distances, values) -> None:
 		r"""
-		Use the given inspection line as the location of a "graph through 2d". Returns the values of the given component at each intersection with each element, and the distances of those intersections along the graph 
+		Use the given inspection line as the location of a "graph through 2d". Returns the values of the given component at each intersection with each element, and the distances of those intersections along the graph. When extracting results between loadcase that element (de)activation changes, the used inspection line needs to be reset (e.g. redefine with setLocationLine()) (CR33775). 
 		Params:
 			componentNumber (int): number of component (as returned by IFResultsComponentSet.getComponentNumber())
 			pLine (IFInspectionLine): location of the graph
 			distances (array of float): distances along graph (x axis)
-			values (array of float): values of component (y axis) setContinuousResult(componentNumber, node, value);            use node.setScriptedResults setAveragedResult(componentNumber, element, node, value);     use ele.setAveragedScriptedResults setElementNodalResult(componentNumber, element, node, value); use ele.setNodeScriptedResults setGaussResult(componentNumber, element, gp, value);          use ele.setGaussScriptedResults setInternalResult(componentNumber, element, gp, value);       use ele.setInternalScriptedResults
+			values (array of float): values of component (y axis)
 		Returns:
 			None: 
 		"""
@@ -10175,6 +10391,26 @@ class IFResultsContext(IFDispatch):
 			pContext (IFResultsContext): context from which to copy settings
 		Returns:
 			None: 
+		"""
+		pass
+
+
+	def setAssocCalcOption(self, option) -> None:
+		r"""
+		When a SmartCombination2 or Envelope2 are active (or a combination containing them), this option is used to specify how the combination or envelope will be evaluated. The options are either to maximise or minimise values of the results. 
+		Params:
+			option (str): Options are "max", "min"
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def getAssocCalcOption(self) -> str:
+		r"""
+		When a SmartCombination2 or Envelope2 are active (or a combination containing them), this option is used to specify how the combination or envelope will be evaluated. 
+		Returns:
+			str: "max", "min"
 		"""
 		pass
 
@@ -11409,6 +11645,24 @@ class IFAnalysisBaseClass(IFDispatch):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFAnalysisBaseClass:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mmÂ²/m"
+		Returns:
+			IFAnalysisBaseClass: 
+		"""
+		pass
+
+
 	def removeValue(self, varName) -> bool:
 		r"""
 		remove value added to this object by "createValue" 
@@ -11554,11 +11808,12 @@ class IFAnalysisBaseClass(IFDispatch):
 		pass
 
 
-	def solve(self, ignoreModified=None) -> int:
+	def solve(self, ignoreModified=None, influenceName=None) -> int:
 		r"""
-		Follows the internal knowledge of "this" to tabulate and solve exactly what LUSAS believes needs solving. If multiple solutions are needed (for example to calculate prestress effects) this will be done, but only if LUSAS believes them to be out of date. If this analysis has prerequisites (for example, if this analysis starts with deformations from another analysis), then those prerequisites will be solved first, but only if LUSAS believes them to be out of date. Thus, looping all analyses, in any order, and calling solve() will bring all results up to date. If you set ignoreModified to be true, then LUSAS's internal knowledge is ignored, and the analysis (and any prerequisites) will be solved whether LUSAS thinks it necessary or not Returns 0 for success, or a failure code from LUSAS solver 
+		Follows the internal knowledge of "this" to tabulate and solve exactly what LUSAS believes needs solving. If multiple solutions are needed (for example to calculate prestress effects) this will be done, but only if LUSAS believes them to be out of date. If this analysis has prerequisites (for example, if this analysis starts with deformations from another analysis), then those prerequisites will be solved first, but only if LUSAS believes them to be out of date. Thus, looping all analyses, in any order, and calling solve() will bring all results up to date. If you set ignoreModified to be true, then LUSAS's internal knowledge is ignored, and the analysis (and any prerequisites) will be solved whether LUSAS thinks it necessary or not. The optional parameter "influenceName" is only appropriate for influence analyses, and restricts the operation to the specified influence Returns 0 for success, or a failure code from LUSAS solver 
 		Params:
 			ignoreModified (bool, optional): default false. Can be set true to ignore the modification state of this and its prerequisites
+			influenceName (str, optional): default empty (means all). Can be set to solve only the given influence
 		Returns:
 			int: 
 		"""
@@ -11988,6 +12243,91 @@ class IFTLORunBase(IFDispatch):
 		Set the search area needed when assigning the load attributes created by TLO 
 		Params:
 			pISearchArea (IFSearchArea): 
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def writeGeometryXMLFile(self, fileName) -> None:
+		r"""
+		Write the definition of the rail track layout to the geomerty.xml file used by TLO 
+		Params:
+			fileName (str): name of the file
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setHighway(self, highway) -> None:
+		r"""
+		Set the highway to be used for this VLO Envelope run 
+		Params:
+			highway (IFVLOHighway): The name or ID of a highway, or a pointer to a IFVLOHighway object. highway used in this run
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def getHighway(self) -> IFVLOHighway:
+		r"""
+		Get the highway used in this VLO Envelope run 
+		Returns:
+			IFVLOHighway: 
+		"""
+		pass
+
+
+	def setDesignCodeName(self, name) -> None:
+		r"""
+		Sets the design code name used for this run; Only used to write it to the InputFile.xml when running TLO via LPI 
+		Params:
+			name (str): design code name used in the run
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setDesignCodeInputFile(self, name, determineHoggingFlags=None) -> None:
+		r"""
+		Sets the user design code xml file name 
+		Params:
+			name (str): user design code xml file name
+			determineHoggingFlags (bool, optional): , default false; true if the design code implementation uses different vehicles in hogging areas
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setDeckName(self, name) -> None:
+		r"""
+		Sets the deck name used for this run; Only used to write it to the InputFile.xml when running TLO via LPI 
+		Params:
+			name (str): deck name
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def writeXMLInputFile(self, path) -> None:
+		r"""
+		write the InputFile.xml 
+		Params:
+			path (str): path for the file
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def run(self) -> None:
+		r"""
+		Run TLO for this run 
 		Returns:
 			None: 
 		"""
@@ -13788,6 +14128,24 @@ class IFGeometry(IFDatabaseOperations):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFGeometry:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m"
+		Returns:
+			IFGeometry: 
+		"""
+		pass
+
+
 	def getValue(self, varName, units=None) -> object:
 		r"""
 		Returns the value of a named variable within this object If an IFUnitSet object (or its name) is given, the value will be returned in those units. Otherwise it will be returned in the database's current unit system. 
@@ -14382,12 +14740,13 @@ class IFLine(IFGeometry):
 		pass
 
 
-	def getElementAtNormalisedPosition(self, nrmCoordOnLine, nrmCoordOnElement) -> IFElement:
+	def getElementAtNormalisedPosition(self, nrmCoordOnLine, nrmCoordOnElement, outsideLineTol=None) -> IFElement:
 		r"""
-		Return the element at the given normalised coordinate, nrmCoordOnLine=0.0 at the line start nrmCoordOnLine=1.0 at the line end nrmCoordOnElement=0.0 at the element start nrmCoordOnElement=1.0 at the element end 
+		Return the element at the given normalised coordinate nrmCoordOnLine=0.0 at the line start nrmCoordOnLine=1.0 at the line end nrmCoordOnElement=0.0 at the element start nrmCoordOnElement=1.0 at the element end Note the behaviour when the given normalised coord is outside the range 0..1. If nrmCoordOnLine < 0 and outsideLineTol is not given, this routine will return the first element If nrmCoordOnLine > 1 and outsideLineTol is not given, this routine will return the last element If outsideLineTol is given, and nrmCoordOnLine > -outsideLineTol, this routine will return the first element If outsideLineTol is given, and nrmCoordOnLine < -outsideLineTol, this routine will generate an error If outsideLineTol is given, and nrmCoordOnLine < 1+outsideLineTol, this routine will return the last element If outsideLineTol is given, and nrmCoordOnLine > 1+outsideLineTol, this routine will generate an error  
 		Params:
 			nrmCoordOnLine (float): normalised coord w.r.t the line
 			nrmCoordOnElement (float): returned normalised coord w.r.t the element
+			outsideLineTol (float, optional): See description
 		Returns:
 			IFElement: returning element
 		"""
@@ -16109,6 +16468,24 @@ class IFGroup(IFObjectSet):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFGroup:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m"
+		Returns:
+			IFGroup: 
+		"""
+		pass
+
+
 	def getValue(self, varName, units=None) -> object:
 		r"""
 		Returns the value of a named variable within this object If an IFUnitSet object (or its name) is given, the value will be returned in those units. Otherwise it will be returned in the database's current unit system. 
@@ -17045,6 +17422,17 @@ class IFDatabase(IFGroup):
 		pass
 
 
+	def getGroupByName(self, groupName) -> IFGroup:
+		r"""
+		Gets a group with the given name Return specified group 
+		Params:
+			groupName (str): group name
+		Returns:
+			IFGroup: group object
+		"""
+		pass
+
+
 	def getNextGroupName(self) -> str:
 		r"""
 		Returns a name suitable to be to a new group, i.e. a name guaranteed not to already be in use. The name will be created by starting with "New group", and then appending "(1)" "(2)" etc until one is found that is not already in use Warning: This function should not be called in a loop, as the implementation must search all existing names - thus the loop would become n-squared and very slow. 
@@ -17773,7 +18161,7 @@ class IFDatabase(IFGroup):
 
 	def createEnvelope(self, name, analysisType=None, forceIDMax=None, forceIDMin=None) -> IFEnvelope:
 		r"""
-		Creates envelope. Two coupled envelope loadsets (Max/Min) will be created but one of them is returned. The created loadsets can be acquired by: db.getLoadset("my envelope name") db.getLoadset("my envelope name (Max)") or db.getLoadset("my envelope name (Min)") 
+		These envelopes are now deprecated. Use IFDatabase.createEnvelopeMinMax Creates envelope. Two coupled envelope loadsets (Max/Min) will be created but one of them is returned. The created loadsets can be acquired by: db.getLoadset("my envelope name") db.getLoadset("my envelope name (Max)") or db.getLoadset("my envelope name (Min)") 
 		Params:
 			name (str): Envelope name
 			analysisType (str, optional): "structural" "thermal".or "hygro"
@@ -17800,7 +18188,7 @@ class IFDatabase(IFGroup):
 
 	def createCombinationSmart(self, name, analysisType=None, forceIDMax=None, forceIDMin=None) -> IFSmartCombination:
 		r"""
-		Creates smart combination. Two coupled smart combination loadsets (Max/Min) will be created but one of them is returned. The created loadsets can be acquired by: db.getLoadset("my smart comb name") db.getLoadset("my smart comb name (Max)") or db.getLoadset("my smart comb name (Min)") 
+		These smart combinations are now deprecated. Use IFDatabase.createCombinationSmartMinMax Creates smart combination. Two coupled smart combination loadsets (Max/Min) will be created but one of them is returned. The created loadsets can be acquired by: db.getLoadset("my smart comb name") db.getLoadset("my smart comb name (Max)") or db.getLoadset("my smart comb name (Min)") 
 		Params:
 			name (str): Combination name
 			analysisType (str, optional): "structural" "thermal".or "hygro"
@@ -18136,6 +18524,15 @@ class IFDatabase(IFGroup):
 	def isMeshLocked(self) -> bool:
 		r"""
 		Returns TRUE if a previous call to IFDatabase.setMeshLock is in effect, or if any results files are currently open (which also prevents automatic mesh updates). FALSE otherwise. 
+		Returns:
+			bool: 
+		"""
+		pass
+
+
+	def needRemesh(self) -> bool:
+		r"""
+		Returns true if the model needs to be meshed 
 		Returns:
 			bool: 
 		"""
@@ -18660,12 +19057,12 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def createTLOEnvelopeRun(self, runName, isTLO, informPanel=None) -> IFTLOEnvelopeRun:
+	def createTLOEnvelopeRun(self, runName, isRLO, informPanel=None) -> IFTLOEnvelopeRun:
 		r"""
 		Create a new envelope run of TLO (and, if necessary, the analysis to contain it). TLO run names need to be unique, it is not possible to have two runs with the same name, even if they are in different analyses 
 		Params:
 			runName (str): Name of the TLO envelope Run, if empty string given then a default name will be generated
-			isTLO (bool): if TRUE, an TLO Envelope Run is created
+			isRLO (bool): if TRUE, an Rail Loading Optiimisation Envelope run is created, if false, Vehicle Loading Optiimisation Envelope run is created
 			informPanel (bool, optional): if TRUE (default), the new run will appear in the loadcase panel
 		Returns:
 			IFTLOEnvelopeRun: Return created VLO analysis
@@ -18673,13 +19070,13 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def createTLOEnvelopeRunBranch(self, loadcase, runName, isTLO, informPanel=None) -> IFTLOEnvelopeRun:
+	def createTLOEnvelopeRunBranch(self, loadcase, runName, isRLO, informPanel=None) -> IFTLOEnvelopeRun:
 		r"""
 		Create a new envelope run of TLO (and, if necessary, the analysis to contain it). TLO run names need to be unique, it is not possible to have two runs with the same name, even if they are in different analyses 
 		Params:
 			loadcase (IFLoadcase): The name of a loadcase, or a pointer to a IFLoadcase object. Stage within which to create this branch
 			runName (str): Name of the TLO envelope Run, if empty string given then a default name will be generated
-			isTLO (bool): if TRUE, a TLO Envelope Run is created
+			isRLO (bool): if TRUE, an Rail Loading Optiimisation Envelope run is created, if false, Vehicle Loading Optiimisation Envelope run is created
 			informPanel (bool, optional): if TRUE (default), the new run will appear in the loadcase panel
 		Returns:
 			IFTLOEnvelopeRun: Return created TLO Envelope branch
@@ -18943,7 +19340,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Sets the specified attribute as the default attribute for this type. This means that all new objects will automatically receive an assignment to this attribute. This function is also used to remove the default attribute (if any) of the given type - use (for example) setAsDefault("material", "none") 
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			attribute (IFAttribute): The name or ID of a attribute, or a pointer to a IFAttribute object.
 		Returns:
 			None: 
@@ -18953,9 +19350,9 @@ class IFDatabase(IFGroup):
 
 	def getAttribute(self, attrType, attributeName) -> IFAttribute:
 		r"""
-		Returns the attribute/utility of the given type with the name/ID given 
+		Returns the attribute/utility of the given type with the name/ID given. 
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			attributeName (str or int): name or ID of the attribute
 		Returns:
 			IFAttribute: 
@@ -18967,7 +19364,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Deletes all attributes/utilities of the specified type Optionally, output can be restricted to only those with the given name(s) and/or in the given range of IDs. Returns the number actually deleted - so you may check that the operation was successful by first calling IFDatabase.getAttributes and comparing the number of objects returned by that function with the return value of this one.  
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			arg2 (str, optional): names and/or IDs of attributes, e.g. "bob;1T5" (default all)
 			reportError (bool, optional): flag to indicate if an error should be reported when the attribute type is unrecognised (default = True)
 			doDeassignFirst (bool, optional): if true allow attributes to be deassigned first, if false do not delete assigned attributes (default = False)
@@ -18981,7 +19378,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Fetches all attributes/utilities of the given type as an array. The array can then be looped in the normal way. Note that if only a results file is loaded (i.e. without the corresponding model) only attribute IDs will be in the array. Otherwise the array will be filled with attribute objects Optionally, output can be restricted to only those with the given name(s) and/or in the given range of IDs. The array can then be looped in the normal way. 
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			arg2 (str, optional): names and/or IDs of attributes, e.g. "bob;1T5" (default all)
 		Returns:
 			array of IFAttribute objects: the returned array
@@ -18993,7 +19390,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Returns true if an attribute/utility exists with the type and name/ID given false otherwise 
 		Params:
-			attributeType (object): "Loading", "Support", "Material", etc.
+			attributeType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			attributeName (str or int): name or ID of the attribute
 		Returns:
 			bool: true if it exists
@@ -19005,7 +19402,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Returns the number of attribute/utility objects of the given type. You may optionally pass in a string such as "1-10" to discover how many attributes exist with that range of IDs. 
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 			names (str, optional): e.g. "Bob;1-10" (default all)
 		Returns:
 			int: the number
@@ -19017,7 +19414,7 @@ class IFDatabase(IFGroup):
 		r"""
 		Returns whether or not any attribute/utility objects of the given type are actually assigned 
 		Params:
-			attrType (object): "Loading", "Support", "Material", etc.
+			attrType (object): "Loading", "Support", "Material", etc. attribute type (e.g. "Mesh", "Geometric", "Material", "Supports", "Loading" etc)
 		Returns:
 			bool: true if assigned
 		"""
@@ -19807,6 +20204,17 @@ class IFDatabase(IFGroup):
 			attrName (str): The unique name of this attribute.
 		Returns:
 			IFGeometricSurface: newly created attribute
+		"""
+		pass
+
+
+	def createGeometricEmbeddedInterface(self, attrName) -> IFGeometricEmbeddedInterface:
+		r"""
+		Creates am embedded interface geometric properties attribute 
+		Params:
+			attrName (str): The unique name of this attribute.
+		Returns:
+			IFGeometricEmbeddedInterface: newly created attribute
 		"""
 		pass
 
@@ -20863,19 +21271,20 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def createSpringJointMaterial(self, AttrName, Stiffness) -> IFSpringJointMaterial:
+	def createSpringJointMaterial(self, AttrName, Stiffness, distributionType=None) -> IFSpringJointMaterial:
 		r"""
 		Creates a linear joint attribute 
 		Params:
 			AttrName (str): The unique name of this attribute.
 			Stiffness (array of realvariation): 
+			distributionType (str, optional): all,point,lines,surfaces,embedded
 		Returns:
 			IFSpringJointMaterial: 
 		"""
 		pass
 
 
-	def createUniformJointMaterial(self, AttrName, MassPosition, Stiffness, Mass, YieldForce, StrainStiffness) -> IFUniformJointMaterial:
+	def createUniformJointMaterial(self, AttrName, MassPosition, Stiffness, Mass, YieldForce, StrainStiffness, distributionType=None) -> IFUniformJointMaterial:
 		r"""
 		Creates a nonlinear joint attribute 
 		Params:
@@ -20885,6 +21294,7 @@ class IFDatabase(IFGroup):
 			Mass (array of realvariation): 
 			YieldForce (array of realvariation): 
 			StrainStiffness (array of realvariation): 
+			distributionType (str, optional): all,point,lines,surfaces,embedded
 		Returns:
 			IFUniformJointMaterial: 
 		"""
@@ -20962,7 +21372,7 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def createPiecewiseLinearJointMaterial(self, AttrName, MassPosition, CouplingType, Stiffness, Mass) -> IFPiecewiseLinearJointMaterial:
+	def createPiecewiseLinearJointMaterial(self, AttrName, MassPosition, CouplingType, Stiffness, Mass, distributionType=None) -> IFPiecewiseLinearJointMaterial:
 		r"""
 		Creates a Piecewise linear joint attribute 
 		Params:
@@ -20971,6 +21381,7 @@ class IFDatabase(IFGroup):
 			CouplingType (str): Direction used to define axial force: "Uncoupled", "Local X", "Local Y", "Local Z"
 			Stiffness (array of realvariation): Elastic spring stiffnesses for each freedom
 			Mass (array of realvariation): Mass for each freedom
+			distributionType (str, optional): all,point,lines,surfaces,embedded
 		Returns:
 			IFPiecewiseLinearJointMaterial: 
 		"""
@@ -21548,7 +21959,7 @@ class IFDatabase(IFGroup):
 
 	def createDesignFactor(self, attrName) -> IFDesignFactor:
 		r"""
-		
+		Creates a Design Strength (formerly Design Factor) attribute. 
 		Params:
 			attrName (str): The unique name of this attribute.
 		Returns:
@@ -21671,11 +22082,43 @@ class IFDatabase(IFGroup):
 		pass
 
 
+	def createVLOHighway(self, highwayName) -> IFVLOHighway:
+		r"""
+		Creates a VLO Highway 
+		Params:
+			highwayName (str): Name of highway
+		Returns:
+			IFVLOHighway: newly created highway
+		"""
+		pass
+
+
+	def createVLOCarriageway(self, cwayName, refPath) -> IFVLOCarriageway:
+		r"""
+		Create a carriageway for which the lanes have to be specified 
+		Params:
+			cwayName (str): the name of the carriageway
+			refPath (IFReferencePath): The name of a referencePath, or a pointer to a IFReferencePath object.
+		Returns:
+			IFVLOCarriageway: created carriageway
+		"""
+		pass
+
+
 	def getRailwayLayoutsForTLO(self) -> list[IFRailTrackLayout]:
 		r"""
 		Return an array of all railway layouts that are used in a Rail DMI analysis 
 		Returns:
 			array of IFRailTrackLayout: Returned array
+		"""
+		pass
+
+
+	def getVLOHighways(self) -> list[IFVLOHighway]:
+		r"""
+		Return an array of all VLO Highways that are used in a VLO Run 
+		Returns:
+			array of IFVLOHighway: Returned array
 		"""
 		pass
 
@@ -21799,6 +22242,50 @@ class IFDatabase(IFGroup):
 			attrName (str): The unique name of this attribute.
 		Returns:
 			IFElastoPlasticInterfaceSet: 
+		"""
+		pass
+
+
+	def createElastEmbInterfaceMaterial(self, attrName) -> IFElasticEmbeddedInterfaceMaterial:
+		r"""
+		Creates an elastic embedded interface material 
+		Params:
+			attrName (str): The unique name of this attribute.
+		Returns:
+			IFElasticEmbeddedInterfaceMaterial: newly created attribute
+		"""
+		pass
+
+
+	def createEmbInterfaceMaterialSlip(self, attrName) -> IFEmbeddedInterfaceMaterialSlip:
+		r"""
+		Creates an embedded interface material with slip 
+		Params:
+			attrName (str): The unique name of this attribute.
+		Returns:
+			IFEmbeddedInterfaceMaterialSlip: newly created attribute
+		"""
+		pass
+
+
+	def createEmbInterfaceMaterialCebfip(self, attrName) -> IFEmbeddedInterfaceMaterialCebfip:
+		r"""
+		Creates a Ceb-Fip bond slip embedded interface material 
+		Params:
+			attrName (str): The unique name of this attribute.
+		Returns:
+			IFEmbeddedInterfaceMaterialCebfip: newly created attribute
+		"""
+		pass
+
+
+	def createEmbInterfaceMaterialPopovic(self, attrName) -> IFEmbeddedInterfaceMaterialPopovic:
+		r"""
+		Creates a Popovic bond slip embedded interface material 
+		Params:
+			attrName (str): The unique name of this attribute.
+		Returns:
+			IFEmbeddedInterfaceMaterialPopovic: newly created attribute
 		"""
 		pass
 
@@ -22228,17 +22715,6 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def setPushoverResultsCaptions(self, strs) -> None:
-		r"""
-		specify the strings that will be used in results plos / reports for the pushover entity. If this function is never called, the default values are "Elastic", "Yield", "Immediate Occupancy" ,"Life Safety", "Collapse Prevention", "Rotation Capacity") Note that these strings are not stored in the model file, so need to be set each time the model is loaded Note also that the first value (elastic) will not appear in contours or values, but is only for reports 
-		Params:
-			strs (array of strs): strings to be used
-		Returns:
-			None: 
-		"""
-		pass
-
-
 	def setAnalysisCategory(self, category) -> None:
 		r"""
 		Set the analysis category. 
@@ -22389,6 +22865,17 @@ class IFDatabase(IFGroup):
 		pass
 
 
+	def createCableMaterial(self, attrName) -> IFCableMaterial:
+		r"""
+		Creates a cable material 
+		Params:
+			attrName (str): 
+		Returns:
+			IFCableMaterial: newly created attribute
+		"""
+		pass
+
+
 	def createPhiCReduction(self, attrName) -> IFPhiCReduction:
 		r"""
 		Creates an phi c reduction attribute 
@@ -22429,6 +22916,17 @@ class IFDatabase(IFGroup):
 			attrName (str): 
 		Returns:
 			IFHSSMaterialSet: newly created attribute
+		"""
+		pass
+
+
+	def createSoftSoilMaterialSet(self, attrName) -> IFSoftSoilMaterialSet:
+		r"""
+		Creates a soft soil material set attribute 
+		Params:
+			attrName (str): 
+		Returns:
+			IFSoftSoilMaterialSet: newly created attribute
 		"""
 		pass
 
@@ -22605,16 +23103,29 @@ class IFDatabase(IFGroup):
 		pass
 
 
-	def setInternalScaleOrigin(self, scale, originX, originY, originZ) -> None:
+	def createEnvelopeMinMax(self, name, analysisType=None, forceID=None) -> IFEnvelopeMinMax:
 		r"""
-		Sets the scale and origin which are invisibly applied to all coordinates. The scale factor can be used as an equivalent to changing the merge tolerance. Although there is no evidence in the user interface or LPI that the origin has been set, nonetheless the origin can help to alleviate numerical problems that can occur when all coordinates are a long way from the numerical origin (0,0,0) 
+		Creates a results envelope represented by a single loadset. These envelopes were introduced in version 24 and should be used in preference to the old envelopes which had separate max and min loadsets 
 		Params:
-			scale (float): 
-			originX (float): 
-			originY (float): 
-			originZ (float): 
+			name (str): Unique envelope name
+			analysisType (str, optional): "structural" "thermal" or "hygro"
+			forceID (int, optional): The desired ID of the new loadset.
 		Returns:
-			None: 
+			IFEnvelopeMinMax: 
+		"""
+		pass
+
+
+	def createCombinationSmartMinMax(self, name, combinationMode, analysisType=None, forceID=None) -> IFSmartCombinationMinMax:
+		r"""
+		Creates a smart combination represented by a single loadset. These smart combinations were introduced in version 24 and should be used in preference to the old smart combinations which had separate max and min loadsets 
+		Params:
+			name (str): Unique combination name
+			combinationMode (str): "Standard" or "Leading and accompanying"
+			analysisType (str, optional): "structural" "thermal" or "hygro"
+			forceID (int, optional): The desired ID of the new loadset.
+		Returns:
+			IFSmartCombinationMinMax: 
 		"""
 		pass
 
@@ -22764,6 +23275,24 @@ class IFModuleChapter(IFReportChapter):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFModuleChapter:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m"
+		Returns:
+			IFModuleChapter: 
+		"""
+		pass
+
+
 	def getValue(self, varName, units=None) -> object:
 		r"""
 		Returns the value of a named variable within this object If an IFUnitSet object (or its name) is given, the value will be returned in those units. Otherwise it will be returned in the database's current unit system. 
@@ -22864,6 +23393,15 @@ class IFMeshAttr(IFAttribute):
 	"""
 	Mesh attribute. 'rows' of a mesh attribute represent the number of element names defined. So, if addElementName has been called only once, only 'row' 0 is valid 
 	"""
+
+	def removeElementNames(self) -> IFMeshAttr:
+		r"""
+		remove all stored element names 
+		Returns:
+			IFMeshAttr: 
+		"""
+		pass
+
 
 	def addElementName(self, elementName) -> IFMeshAttr:
 		r"""
@@ -23676,7 +24214,7 @@ class IFSpectralCurve(IFPSD):
 		r"""
 		Sets up a spectral response dataset attribute 
 		Params:
-			percentDamping (float): percentage damping
+			percentDamping (float): percentage damping. Percentage 2% should be passed as 2.0 (not 0.02)
 			ordinate (str): 'displacement', 'velocity', 'acceleration'
 			abscissa (str): 'frequency', 'period'
 		Returns:
@@ -24709,6 +25247,46 @@ class IFGeometricLine(IFGeometric):
 		pass
 
 
+	def locateInternalPoint(self, element, internalPoint, nrmCrd) -> int:
+		r"""
+		get the section normalised coord at the given internal point and element 
+		Params:
+			element (IFElement): The name or ID of a element, or a pointer to a IFElement object.
+			internalPoint (int): internal point index
+			nrmCrd (float): normalised coordinate along the section
+		Returns:
+			int: return error code, 0 = success
+		"""
+		pass
+
+
+	def locateNode(self, line, node, nrmCrd) -> int:
+		r"""
+		get the section normalised coord at the given node on the given line 
+		Params:
+			line (IFLine): The name or ID of a line, or a pointer to a IFLine object.
+			node (IFNode): The name or ID of a node, or a pointer to a IFNode object.
+			nrmCrd (float): normalised coordinate along the section
+		Returns:
+			int: return error code, 0 = success
+		"""
+		pass
+
+
+	def locateInspLocn(self, line, inspection, index, nrmCrd) -> int:
+		r"""
+		get the section normalised coord at the given inspection location on the line 
+		Params:
+			line (IFLine): The name or ID of a line, or a pointer to a IFLine object.
+			inspection (IFInspectionLine): The name or ID of a inspection, or a pointer to a IFInspectionLine object.
+			index (int): index
+			nrmCrd (float): normalised coordinate along the section
+		Returns:
+			int: return error code, 0 = success
+		"""
+		pass
+
+
 	def isInfill(self) -> bool:
 		r"""
 		return true if this is an infill section 
@@ -25202,6 +25780,22 @@ class IFGeometricSurface(IFGeometric):
 		pass
 
 
+class IFGeometricEmbeddedInterface(IFGeometric):
+	"""
+	Setup geometric properties for an embedded interface attribute 
+	"""
+
+	def setDiameter(self, diameter) -> IFGeometricEmbeddedInterface:
+		r"""
+		set the zone diameter 
+		Params:
+			diameter (IFVariationAttr or double): zone diameter
+		Returns:
+			IFGeometricEmbeddedInterface: 
+		"""
+		pass
+
+
 class IFGeometricJoint(IFGeometric):
 	"""
 	 
@@ -25298,6 +25892,30 @@ class IFActivate(IFAttribute):
 		set flag to indicate the type of constraint equation to create at activate/deactivate element interface 
 		Params:
 			constrType (str): 
+		Returns:
+			IFActivate: 
+		"""
+		pass
+
+
+	def setMassOnly(self, isMassOnly, hasMomentTransfer=None, shearStiffnessReductionFactor=None) -> IFActivate:
+		r"""
+		sets whether the activation should only include the mass of the activated elements and if it should have moment transfer. 
+		Params:
+			isMassOnly (bool): Is this activation mass only?
+			hasMomentTransfer (bool, optional): If True moment transfer will be included at boundaries on mass only activation (default False)
+			shearStiffnessReductionFactor (float, optional): The factor to reduce the shear stiffness by if moment transfer is turned off (default 1E-12)
+		Returns:
+			IFActivate: 
+		"""
+		pass
+
+
+	def setNumberOfIncrements(self, noInc) -> IFActivate:
+		r"""
+		sets the number of increments this activation is present for. 
+		Params:
+			noInc (int): Number of increments
 		Returns:
 			IFActivate: 
 		"""
@@ -26336,6 +26954,24 @@ class IFInspectionLine(IFDatabaseMember):
 		pass
 
 
+	def setValueDimensionality(self, varName, energy, force, length, mass, time, temperature, perUnitLength) -> IFInspectionLine:
+		r"""
+		Sets the dimensionality of the named variable within this object but does not change the value of the variable. Only works with user defined variables. 
+		Params:
+			varName (str): name of the value
+			energy (int): energy component of the new value
+			force (int): force component of the new value
+			length (int): length component of the new value
+			mass (int): mass component of the new value
+			time (int): time component of the new value
+			temperature (int): temperature component of the new value
+			perUnitLength (int): Only to be used for quantities that are 'per unit length' or 'per unit area', such as "mm²/m"
+		Returns:
+			IFInspectionLine: 
+		"""
+		pass
+
+
 	def getValueUnits(self, varName, units=None) -> str:
 		r"""
 		Returns the units ("N/mm²", "m/s", etc or "None") of the value that will be returned by IFInspectionLine.getValue for the given named variable. Optionally, an IFUnitSet object (or its name) can be passed to control which system of units (e.g. mm/m/inch) will be used to build the returned string. If not given, the database's current unit system will be used. 
@@ -26691,8 +27327,8 @@ class IFBeamShellSlice(IFInspectionLine):
 		sets up a beam shell slice utility object 
 		Params:
 			distanceType (str or int): type of distances in next value "from points"(0), "incremental"(1), "absolute"(2), "parametric"(3), "constant"(4)
-			distances (str): input distances e.g. "3@1,4@2"
-			includePoints (bool): create a slice at each point along the selected lines?
+			distances (str): input distances e.g. "3@1;4@2" or "10;15;20". The locations will be interpreted based on the distanceType
+			includePoints (bool): add additional slices at each point along the selected lines.
 			startDistance (float): start distance
 			aboutNeutralAxis (bool): else moments are about slice path
 			useEffectiveWidth (bool): as option on dialog
@@ -26701,8 +27337,8 @@ class IFBeamShellSlice(IFInspectionLine):
 			smoothCorners (bool): as option on dialog
 			slicePrefix (str): used to generate label at each slice plane
 			extentType (str or int): extent type  = "full"(0), "visible"(1), "group"(2), "results"(3), or "selected"(4)
-			groupName (str): only used if extentType = group, in which case its the name of the group to use as the extent
-			selectedLines (array of int): lines defining the path
+			groupName (str): only used if extentType = group, in which case it is the name of the group to use as the extent
+			selectedLines (array of int or str): line IDs defining the path. When supplied as a string the IDs should be separated with a semi colon and may use standard incremental form, e.g 1T50I2;100
 			rotation (float): slice plane rotation
 		Returns:
 			IFBeamShellSlice: 
@@ -26716,7 +27352,7 @@ class IFBeamShellSlice(IFInspectionLine):
 		Params:
 			distanceType (str or int): type of distances in next value "from points"(0), "incremental"(1), "absolute"(2), "parametric"(3), "constant"(4)
 			distances (str): input distances e.g. "3@1,4@2"
-			includePoints (bool): create a slice at each point along the selected lines?
+			includePoints (bool): add additional slices at each point along the selected lines.
 			startDistance (float): start distance
 			aboutNeutralAxis (bool): else moments are about slice path
 			useEffectiveWidth (bool): as option on dialog
@@ -26725,8 +27361,8 @@ class IFBeamShellSlice(IFInspectionLine):
 			smoothCorners (bool): as option on dialog
 			slicePrefix (str): used to generate label at each slice plane
 			extentType (str or int): extent type  = "full"(0), "visible"(1), "group"(2), "results"(3), or "selected"(4)
-			groupName (str): only used if extentType = group, in which case its the name of the group to use as the extent
-			selectedLines (array of int): lines defining the path
+			groupName (str): only used if extentType = group, in which case it is the name of the group to use as the extent
+			selectedLines (array of int): lines IDs defining the path
 			rotation (float): slice plane rotation
 		Returns:
 			None: 
@@ -26739,7 +27375,7 @@ class IFBeamShellSlice(IFInspectionLine):
 		return all the results of this slice. The returned array contains 'n' sets of 7 values (Fx,Fy,Fz,Mx,My,Mz,distance). 'n' in this context is the number of unique values of results as returned by IFBeamShellSlice.getNumberLocations, which may be fewer than that returned by IFBeamShellSlice.getNumberResults and therefore refers to original user input When called, modeller will calculate and cache all Beam/Shell slices in the given context (not just the requested slice). This can be changed by modifying the "Beam/Shell Slicing" objects in the context CalcResultsSet. 
 		Params:
 			option (str or int, optional): Dictates behaviour of this function when more than one slice exists at a location "error" (default), "max", "min", "abs"
-			context (IFResultsContext, optional): The name or ID of a context, or a pointer to a IFResultsContext object. If this variable is given, settings such as active loadcase, and active elements will be taken from this context, instead of the current view
+			context (IFResultsContext, optional): If this variable is given, settings such as active loadcase, and active elements will be taken from this context, instead of the current view
 			units (IFUnitSet, optional): unit system to use. If not given, database units will be assumed
 		Returns:
 			array of float: 
@@ -26753,7 +27389,7 @@ class IFBeamShellSlice(IFInspectionLine):
 		Params:
 			locnIndex (int): ID of the location of interest. Note that this is 0..IFBeamShellSlice.getNumberResults - 1 and NOT 0..IFBeamShellSlice.getNumberLocations - 1
 			option (str or int, optional): Dictates behaviour of this function when more than one slice exists at a location "error" (default), "max", "min", "abs"
-			context (IFResultsContext, optional): The name or ID of a context, or a pointer to a IFResultsContext object. If this variable is given, settings such as active loadcase, and active elements will be taken from this context, instead of the current view
+			context (IFResultsContext, optional): If this variable is given, settings such as active loadcase, and active elements will be taken from this context, instead of the current view
 			units (IFUnitSet, optional): unit system to use. If not given, database units will be assumed
 		Returns:
 			array of float: 
@@ -28675,8 +29311,8 @@ class IFPiecewiseLinearJointMaterial(IFMaterial):
 		Sets the hysteresis type for a Piecewise Linear joint material 
 		Params:
 			loop (int): loop number, 1 or 2
-			hysteresisType (HysteresisType): 
-			unloadingRule (UnloadingRule, optional): unloading rule where required
+			hysteresisType (str): Hysteresis type "Parallel reversal loading", "Kinematic-hardening", "Kinematic-hardening with slackness", "Origin centred", "Peak oriented", "Kivell", "Pinching point", "Modified Takeda", "Muto outer", "Fukada outer", "Sina outer" or "Stewart"
+			unloadingRule (object, optional): Unloading rule "Initial stiffness", "Secant stiffness", "Scaled stiffness", "Emori-Schnobrich" or "Drain-2D" unloading rule where required
 		Returns:
 			IFPiecewiseLinearJointMaterial: 
 		"""
@@ -30166,6 +30802,37 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 		pass
 
 
+	def addModifiedMohrCoulombHsNoCutoff(self, frictionAngleDegs, dilationAngleDegs, cohesion, dampingFactor, temp) -> IFMaterialIsotropic:
+		r"""
+		add Modified Mohr Coulomb no cut-off material model tabulating as the equivalent Hardening soil 
+		Params:
+			frictionAngleDegs (IFVariationAttr or double): friction angle degrees
+			dilationAngleDegs (IFVariationAttr or double): dilation angle degrees
+			cohesion (IFVariationAttr or double): cohesion
+			dampingFactor (IFVariationAttr or double): damping factor
+			temp (float): temperature
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
+	def addModifiedMohrCoulombHsRankine(self, frictionAngleDegs, dilationAngleDegs, cohesion, tensileCutOff, dampingFactor, temp) -> IFMaterialIsotropic:
+		r"""
+		add Modified Mohr Coulomb Rankine material model tabulating as the equivalent Hardening soil 
+		Params:
+			frictionAngleDegs (IFVariationAttr or double): friction angle degrees
+			dilationAngleDegs (IFVariationAttr or double): dilation angle degrees
+			cohesion (IFVariationAttr or double): cohesion
+			tensileCutOff (IFVariationAttr or double): tensile cut off
+			dampingFactor (IFVariationAttr or double): damping factor
+			temp (float): temperature
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
 	def addHygroConcreteMaterial(self, K, temp, C, rho, H, P1, P2, T, K1, C1, rho1, entrappedAir, W, UH, CementType, wcem, wcra, wslg, wpfa, pfacao, admix, gravityX=None, gravityY=None, gravityZ=None, gravityType=None, densityType=None, conductivityType=None, porosityType=None, rdh=None, rhh=None, rht=None, rae=None, rhs=None) -> IFMaterialIsotropic:
 		r"""
 		Add thermal properties to isotropic material attribute 
@@ -30470,6 +31137,18 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 		pass
 
 
+	def addCSAS619PlasticMaterial86(self, heatFraction, temperature) -> IFMaterialIsotropic:
+		r"""
+		add plastic component for material model 86 CSA S6-19 
+		Params:
+			heatFraction (IFVariationAttr or double): heat fraction
+			temperature (float): temperature
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
 	def addChineseConcreteCreep(self, vF1, vG1, vP1, vR1, vF2, vG2, vP2, vR2, vF3, vR3, temperature) -> IFMaterialIsotropic:
 		r"""
 		add Chinese creep component 
@@ -30491,13 +31170,37 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 		pass
 
 
-	def addAS5100ConcreteCreep(self, environmentalFactorType, EnvironmentalFactor, MeanConcreteCompStrength, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature) -> IFMaterialIsotropic:
+	def addAS5100ConcreteCreep(self, environmentalFactorType, EnvironmentalFactor, MeanConcreteCompStrength, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature, cementType=None) -> IFMaterialIsotropic:
 		r"""
-		add codified creep for AS5100.5 
+		add codified creep for AS5100.5 post 28 days 
 		Params:
 			environmentalFactorType (str): defining the environmental factor type, "Arid","Interior","Temperate","Tropical","Custom"
 			EnvironmentalFactor (IFVariationAttr or double): environmental Factor rk4, only use if the environmental factor type = "Custom", else ignored
 			MeanConcreteCompStrength (IFVariationAttr or double): mean compressive strength fr
+			NominalThickness (IFVariationAttr or double): nominal thickness Hr
+			UseNominalThickness (bool): if true use the specified nominal thickness, if false use section perimeter
+			InteriorPerimFactor (IFVariationAttr or double): if using section perimeter this is the factor on the holes
+			UseFullPerimeter (bool): if using section perimeter this sets the interior factor to 1
+			Temperature (float): temperature
+			cementType (str, optional): optional "Slowly hydrating", "Normally hydrating", or "Rapidly hydrating" default "Normally hydrating"
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
+	def addAS5100ConcretePre28DaysCreep(self, environmentalFactorType, cementType, EnvironmentalFactor, MeanConcreteCompStrength, YoungsModConstant1, YoungsModConstant2, YoungsModConstant3, YoungsModConstant4, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature) -> IFMaterialIsotropic:
+		r"""
+		add codified creep for AS5100.5 pre 28 days 
+		Params:
+			environmentalFactorType (str): defining the environmental factor type, "Arid","Interior","Temperate","Tropical","Custom"
+			cementType (str): "Slowly hydrating", "Normally hydrating", or "Rapidly hydrating"
+			EnvironmentalFactor (IFVariationAttr or double): environmental Factor rk4, only use if the environmental factor type = "Custom", else ignored
+			MeanConcreteCompStrength (IFVariationAttr or double): mean compressive strength fr
+			YoungsModConstant1 (IFVariationAttr or double): constant in Youngs Modulus calculation
+			YoungsModConstant2 (IFVariationAttr or double): constant in Youngs Modulus calculation
+			YoungsModConstant3 (IFVariationAttr or double): constant in Youngs Modulus calculation
+			YoungsModConstant4 (IFVariationAttr or double): constant in Youngs Modulus calculation
 			NominalThickness (IFVariationAttr or double): nominal thickness Hr
 			UseNominalThickness (bool): if true use the specified nominal thickness, if false use section perimeter
 			InteriorPerimFactor (IFVariationAttr or double): if using section perimeter this is the factor on the holes
@@ -30509,7 +31212,7 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 		pass
 
 
-	def addNZS3101ConcreteCreep(self, aggregateType, MeanConcreteCompStrength, factorK6, relativeHumidity, factorK4, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature) -> IFMaterialIsotropic:
+	def addNZS3101ConcreteCreep(self, aggregateType, MeanConcreteCompStrength, factorK6, relativeHumidity, factorK4, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature, cementType=None) -> IFMaterialIsotropic:
 		r"""
 		add codified creep for NZS3101-1 
 		Params:
@@ -30518,6 +31221,27 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 			factorK6 (IFVariationAttr or double): factor rk6
 			relativeHumidity (str): relative humidity RH
 			factorK4 (IFVariationAttr or double): factor rk4
+			NominalThickness (IFVariationAttr or double): nominal thickness Hr
+			UseNominalThickness (bool): if true use the specified nominal thickness, if false use section perimeter
+			InteriorPerimFactor (IFVariationAttr or double): if using section perimeter this is the factor on the holes
+			UseFullPerimeter (bool): if using section perimeter this sets the interior factor to 1
+			Temperature (float): temperature
+			cementType (str, optional): optional "Slowly hydrating", "Normally hydrating", or "Rapidly hydrating" default "Normally hydrating"
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
+	def addCSAS619ConcreteCreep(self, meanConcreteCompStrength, cementType, relativeHumidity, lossReductionFactor, adjustForTemperature, NominalThickness, UseNominalThickness, InteriorPerimFactor, UseFullPerimeter, Temperature) -> IFMaterialIsotropic:
+		r"""
+		add codified creep for CSA S6-19 
+		Params:
+			meanConcreteCompStrength (IFVariationAttr or double): mean compressive strength fr
+			cementType (str): "Slowly hydrating", "Normally hydrating", or "Rapidly hydrating"
+			relativeHumidity (IFVariationAttr or double): relative humidity RH
+			lossReductionFactor (IFVariationAttr or double): loss reduction factor LRF
+			adjustForTemperature (bool): if T adjust for temperature during life cycle ite
 			NominalThickness (IFVariationAttr or double): nominal thickness Hr
 			UseNominalThickness (bool): if true use the specified nominal thickness, if false use section perimeter
 			InteriorPerimFactor (IFVariationAttr or double): if using section perimeter this is the factor on the holes
@@ -30693,6 +31417,15 @@ class IFMaterialIsotropic(IFMaterialTropicSet):
 			aggregateSourceType (str): defining the aggregate source for the shrinkage strain
 			ecsdb (IFVariationAttr or double): final drying basic shrinkage strain, only use if the aggregate source type = "Custom", else ignored
 			rhos (IFVariationAttr or double): percentage of reinforcement
+		Returns:
+			IFMaterialIsotropic: 
+		"""
+		pass
+
+
+	def addCSAS619ConcreteShrinkage(self) -> IFMaterialIsotropic:
+		r"""
+		add CSA S6-19 shrinkage component 
 		Returns:
 			IFMaterialIsotropic: 
 		"""
@@ -32448,6 +33181,20 @@ class IFDirectMethodInfluence(IFAttribute):
 		pass
 
 
+	def deassignFromInspLocAttrAt(self, inspLocName, featureTypeName, featureID, dmiAnalysisName) -> None:
+		r"""
+		Deassigns this attribute from the inspection location attribute  and feature specified 
+		Params:
+			inspLocName (str): name of the inspection location attribute
+			featureTypeName (str): feature Type Name (i.e. "Surface", "Line")
+			featureID (int): feature id
+			dmiAnalysisName (str): DMI analysis name where the influence attr will be deassign from
+		Returns:
+			None: 
+		"""
+		pass
+
+
 	def addCoincidentCmp(self, cmpName) -> None:
 		r"""
 		Add a coincident results component 
@@ -33068,6 +33815,210 @@ class IFSoilStructureMaterialSet(IFMaterialTropicSet):
 		pass
 
 
+class IFElasticEmbeddedInterfaceMaterial(IFMaterial):
+	"""
+	Elastic embedded interface material 
+	"""
+
+	def setStiffnessAbsolute(self, isStiffnessAbsolute) -> IFElasticEmbeddedInterfaceMaterial:
+		r"""
+		sets whether stiffnesses are absolute values or factors 
+		Params:
+			isStiffnessAbsolute (bool): True to consider stiffnesses as absolute values, false as factors
+		Returns:
+			IFElasticEmbeddedInterfaceMaterial: 
+		"""
+		pass
+
+
+	def isStiffnessAbsolute(self) -> bool:
+		r"""
+		returns whether stiffnesses are absolute values or factors 
+		Returns:
+			bool: True if stifnesses are considered absolute values, false if they are considered factors
+		"""
+		pass
+
+
+	def addRow(self, normalStiffness, tangentialStiffness, temperature=None) -> IFElasticEmbeddedInterfaceMaterial:
+		r"""
+		add a row of properties to the material 
+		Params:
+			normalStiffness (IFVariationAttr or double): normal stiffness
+			tangentialStiffness (IFVariationAttr or double): tangential stiffness
+			temperature (float, optional): optional temperature
+		Returns:
+			IFElasticEmbeddedInterfaceMaterial: 
+		"""
+		pass
+
+
+class IFEmbeddedInterfaceMaterialSlip(IFMaterial):
+	"""
+	Embedded interface material with slip 
+	"""
+
+	def setStiffnessAbsolute(self, isStiffnessAbsolute) -> IFEmbeddedInterfaceMaterialSlip:
+		r"""
+		sets whether stiffnesses are absolute values or factors 
+		Params:
+			isStiffnessAbsolute (bool): True to consider stiffnesses as absolute values, false as factors
+		Returns:
+			IFEmbeddedInterfaceMaterialSlip: 
+		"""
+		pass
+
+
+	def isStiffnessAbsolute(self) -> bool:
+		r"""
+		returns whether stiffnesses are absolute values or factors 
+		Returns:
+			bool: True if stifnesses are considered absolute values, false if they are considered factors
+		"""
+		pass
+
+
+	def addRow(self, normalStiffness, tangentialStiffness, cohesion, frictionAngle, temperature=None) -> IFEmbeddedInterfaceMaterialSlip:
+		r"""
+		add a row of properties to the material 
+		Params:
+			normalStiffness (IFVariationAttr or double): normal stiffness
+			tangentialStiffness (IFVariationAttr or double): tangential stiffness
+			cohesion (IFVariationAttr or double): cohesion
+			frictionAngle (IFVariationAttr or double): friction angle
+			temperature (float, optional): optional temperature
+		Returns:
+			IFEmbeddedInterfaceMaterialSlip: 
+		"""
+		pass
+
+
+class IFEmbeddedInterfaceMaterialCebfip(IFMaterial):
+	"""
+	Ceb-fip Bond Slip Embedded Interface Material 
+	"""
+
+	def setStiffnessAbsolute(self, isStiffnessAbsolute) -> IFEmbeddedInterfaceMaterialCebfip:
+		r"""
+		sets whether stiffnesses are absolute values or factors 
+		Params:
+			isStiffnessAbsolute (bool): True to consider stiffnesses as absolute values, false as factors
+		Returns:
+			IFEmbeddedInterfaceMaterialCebfip: 
+		"""
+		pass
+
+
+	def setUser(self, isUser) -> IFEmbeddedInterfaceMaterialCebfip:
+		r"""
+		set bond stress calculation type 
+		Params:
+			isUser (bool): True specify peak and final bond stresses directly, false to calculate from compressive strength
+		Returns:
+			IFEmbeddedInterfaceMaterialCebfip: 
+		"""
+		pass
+
+
+	def addStressRow(self, normStiffness, rateSoftening, slipPeakStress, slipPealPlateau, slipFinalStress, unloadRelation, compressiveStrength, constStrength_1, constStrength_2, constBondStress, temperature=None) -> IFEmbeddedInterfaceMaterialCebfip:
+		r"""
+		add a row of stress properties to the material 
+		Params:
+			normStiffness (IFVariationAttr or double): normal stiffness
+			rateSoftening (IFVariationAttr or double): rate of softening
+			slipPeakStress (IFVariationAttr or double): slip at peak bond stress
+			slipPealPlateau (IFVariationAttr or double): slip at end of peak plateau
+			slipFinalStress (IFVariationAttr or double): slip at final bond stress
+			unloadRelation (IFVariationAttr or double): constant in unload/reload stiffness relation
+			compressiveStrength (IFVariationAttr or double): compressive strength
+			constStrength_1 (IFVariationAttr or double): first constant in tangential bond stress relation
+			constStrength_2 (IFVariationAttr or double): second constant in tangential bond stress relation
+			constBondStress (IFVariationAttr or double): constant in final tangential bond stress relation
+			temperature (float, optional): optional temperature
+		Returns:
+			IFEmbeddedInterfaceMaterialCebfip: 
+		"""
+		pass
+
+
+	def addUserRow(self, normStiffness, rateSoftening, slipPeakStress, slipPealPlateau, slipFinalStress, unloadRelation, maxTangentStress, finalTangentStress, temperature=None) -> IFEmbeddedInterfaceMaterialCebfip:
+		r"""
+		add a row of user properties to the material 
+		Params:
+			normStiffness (IFVariationAttr or double): normal stiffness
+			rateSoftening (IFVariationAttr or double): rate of softening
+			slipPeakStress (IFVariationAttr or double): slip at peak bond stress
+			slipPealPlateau (IFVariationAttr or double): slip at end of peak plateau
+			slipFinalStress (IFVariationAttr or double): slip at final bond stress
+			unloadRelation (IFVariationAttr or double): constant in unload/reload stiffness relation
+			maxTangentStress (IFVariationAttr or double): maximum tangential bond stress
+			finalTangentStress (IFVariationAttr or double): final tangential bond stress
+			temperature (float, optional): optional temperature
+		Returns:
+			IFEmbeddedInterfaceMaterialCebfip: 
+		"""
+		pass
+
+
+class IFEmbeddedInterfaceMaterialPopovic(IFMaterial):
+	"""
+	Popovic Bond Slip Embedded Interface Material 
+	"""
+
+	def setStiffnessAbsolute(self, isStiffnessAbsolute) -> IFEmbeddedInterfaceMaterialPopovic:
+		r"""
+		sets whether stiffnesses are absolute values or factors 
+		Params:
+			isStiffnessAbsolute (bool): True to consider stiffnesses as absolute values, false as factors
+		Returns:
+			IFEmbeddedInterfaceMaterialPopovic: 
+		"""
+		pass
+
+
+	def setUser(self, isUser) -> IFEmbeddedInterfaceMaterialPopovic:
+		r"""
+		set bond stress calculation type 
+		Params:
+			isUser (bool): True specify peak and final bond stresses directly, false to calculate from compressive strength
+		Returns:
+			IFEmbeddedInterfaceMaterialPopovic: 
+		"""
+		pass
+
+
+	def addStressRow(self, normStiffness, rateSoftening, slipPeakStress, compressiveStrength, constStrength_1, constStrength_2, temperature=None) -> IFEmbeddedInterfaceMaterialPopovic:
+		r"""
+		add a row of stress properties to the material 
+		Params:
+			normStiffness (IFVariationAttr or double): normal stiffness
+			rateSoftening (IFVariationAttr or double): rate of softening
+			slipPeakStress (IFVariationAttr or double): slip at peak bond stress
+			compressiveStrength (IFVariationAttr or double): compressive strength
+			constStrength_1 (IFVariationAttr or double): first constant in tangential bond stress relation
+			constStrength_2 (IFVariationAttr or double): second constant in tangential bond stress relation
+			temperature (float, optional): optional temperature
+		Returns:
+			IFEmbeddedInterfaceMaterialPopovic: 
+		"""
+		pass
+
+
+	def addUserRow(self, normStiffness, rateSoftening, slipPeakStress, maxTangentStress, temperature=None) -> IFEmbeddedInterfaceMaterialPopovic:
+		r"""
+		add a row of user properties to the material 
+		Params:
+			normStiffness (IFVariationAttr or double): normal stiffness
+			rateSoftening (IFVariationAttr or double): rate of softening
+			slipPeakStress (IFVariationAttr or double): slip at peak bond stress
+			maxTangentStress (IFVariationAttr or double): maximum tangential bond stress
+			temperature (float, optional): optional temperature
+		Returns:
+			IFEmbeddedInterfaceMaterialPopovic: 
+		"""
+		pass
+
+
 class IFPiecewiseLinearBarMaterial(IFMaterial):
 	"""
 	
@@ -33489,6 +34440,152 @@ class IFHSSMaterialSet(IFMaterialTropicSet):
 		pass
 
 
+class IFSoftSoilMaterialSet(IFMaterialTropicSet):
+	"""
+	The soft soil material set interface 
+	"""
+
+	def addSoftSoilMaterialComponent(self) -> IFSoftSoilMaterialSet:
+		r"""
+		Add the Soft Soil material component 
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def addProperties(self, v, fi, psi, c, sigmaTmax, Pmin, Pc0, e0, a, p, ar, br, T) -> IFSoftSoilMaterialSet:
+		r"""
+		Add the soft soil material data 
+		Params:
+			v (IFVariationAttr or double): Poissons ratio
+			fi (IFVariationAttr or double): Friction angle
+			psi (IFVariationAttr or double): Dilation angle
+			c (IFVariationAttr or double): Cohesion
+			sigmaTmax (IFVariationAttr or double): Maximum stress in tension
+			Pmin (IFVariationAttr or double): Minimum pressure
+			Pc0 (IFVariationAttr or double): Pre-consolidation pressure
+			e0 (IFVariationAttr or double): Initial void ratio
+			a (IFVariationAttr or double): Coefficient of thermal expansion
+			p (IFVariationAttr or double): Density
+			ar (IFVariationAttr or double): Rayleigh mass damping
+			br (IFVariationAttr or double): Rayleigh stiffness damping
+			T (real): Reference temperature
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setCreep(self, rowIndex, mi, DCtar) -> IFSoftSoilMaterialSet:
+		r"""
+		Adds creep to the model. In this case the model is SSC instead of SSM 
+		Params:
+			rowIndex (int): row index
+			mi (IFVariationAttr or double): Modified creep index
+			DCtar (IFVariationAttr or double): Target creep strain
+		Returns:
+			IFSoftSoilMaterialSet: 
+		"""
+		pass
+
+
+	def setModifiedCreepIndex(self, rowIndex, mi) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil modified creep index (μ*) 
+		Params:
+			rowIndex (int): row index
+			mi (IFVariationAttr or double): Modified creep index
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setTargetCreepStrain(self, rowIndex, DCtar) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil target creep strain (DCTAR) 
+		Params:
+			rowIndex (int): row index
+			DCtar (IFVariationAttr or double): Target creep strain
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setModifiedCompressionIndex(self, rowIndex, _lambda) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil modified compression index (λ*) 
+		Params:
+			rowIndex (int): row index
+			_lambda (IFVariationAttr or double): Modified compression index
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setStandardCompressionIndex(self, rowIndex, _lambda) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil standard compression index (λ) 
+		Params:
+			rowIndex (int): row index
+			_lambda (IFVariationAttr or double): Standard compression index
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setModifiedSwellingIndex(self, rowIndex, kappa) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil modified swelling index (κ*) 
+		Params:
+			rowIndex (int): row index
+			kappa (IFVariationAttr or double): Modified swelling index
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setStandardSwellingIndex(self, rowIndex, kappa) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil standard swelling index (κ) 
+		Params:
+			rowIndex (int): row index
+			kappa (IFVariationAttr or double): Standard swelling index
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setCriticalStateLineGradient(self, rowIndex, M) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil critical state gradient (M) 
+		Params:
+			rowIndex (int): row index
+			M (IFVariationAttr or double): Gradient of critical state
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
+	def setK0Value(self, rowIndex, K0) -> IFSoftSoilMaterialSet:
+		r"""
+		Sets soft soil K0 value state gradient 
+		Params:
+			rowIndex (int): row index
+			K0 (IFVariationAttr or double): k0 Value
+		Returns:
+			IFSoftSoilMaterialSet: returns the material set
+		"""
+		pass
+
+
 class IFHoekBrownMaterialSet(IFMaterialTropicSet):
 	"""
 	The Hoek-Brown material set interface 
@@ -33882,7 +34979,7 @@ class IFPileMaterialLayup(IFMaterial):
 			dof (int): Degree of freedom
 			pXs (array of floats): Array of X values
 			pYs (array of floats): Array of Y values
-			loadset (IFLoadset, optional): The name or ID of a loadset, or a pointer to a IFLoadset object. , optionally loadcase, default currenltly active loadcase
+			loadset (IFLoadset, optional): The name or ID of a loadset, or a pointer to a IFLoadset object. , optional loadcase, default active loadcase
 		Returns:
 			None: 
 		"""
@@ -34607,7 +35704,7 @@ class IFLoadCurve(IFPreLoadset):
 	 
 	"""
 
-	def setStandardLoadCurve(self, activationValue, peakValue, frequency, phaseAngle, assignmentFactor, curveType, haveTermination=None, terminationValue=None, meanApplitude=None) -> IFLoadCurve:
+	def setStandardLoadCurve(self, activationValue, peakValue, frequency, phaseAngle, assignmentFactor, curveType, haveTermination=None, terminationValue=None, meanAmplitude=None) -> IFLoadCurve:
 		r"""
 		Set this load curve to be of standard type - the shape of the curve will be defined by standard functions 
 		Params:
@@ -34619,7 +35716,7 @@ class IFLoadCurve(IFPreLoadset):
 			curveType (str): 
 			haveTermination (bool, optional): true if the curve has a termination value
 			terminationValue (float, optional): termination value if "haveTermination" is true, else ignored
-			meanApplitude (float, optional): mean applitude, default zero
+			meanAmplitude (float, optional): mean amplitude, default zero
 		Returns:
 			IFLoadCurve: 
 		"""
@@ -34923,7 +36020,7 @@ class IFBasicCombination(IFLoadset):
 
 class IFSmartCombination(IFLoadset):
 	"""
-	 
+	Legacy smart combination provided for backwards compatibility only. Use IFSmartCombinationMinMax 
 	"""
 
 	def removeEntries(self) -> IFSmartCombination:
@@ -35124,9 +36221,196 @@ class IFSmartCombination(IFLoadset):
 		pass
 
 
+class IFSmartCombinationMinMax(IFLoadset):
+	"""
+	A SmartCombinationMinMax applies beneficaial and adverse factors to contributing permanent and variable loadcases. Two modes of combination are available, "Standard" or "Leading and accompanying". 
+	"""
+
+	def getMode(self) -> str:
+		r"""
+		Gets the mode of combination, "Standard" or "Leading and accompanying" 
+		Returns:
+			str: 
+		"""
+		pass
+
+
+	def removeEntries(self) -> IFSmartCombinationMinMax:
+		r"""
+		Remove all the loadcase entries 
+		Returns:
+			IFSmartCombinationMinMax: 
+		"""
+		pass
+
+
+	def addPermanentEntry(self, beneficialfactor, adverseFactor, ID, resFile=None, eigen=None, harm=None) -> IFSmartCombinationMinMax:
+		r"""
+		Add the specified loadset to the permanent contributions  
+		Params:
+			beneficialfactor (float): Beneficial factor
+			adverseFactor (float): Adverse factor
+			ID (object): IFLoadset object, loadset ID or loadset name.
+			resFile (int, optional): default = 0
+			eigen (int, optional): default = -1
+			harm (int, optional): default = -1
+		Returns:
+			IFSmartCombinationMinMax: 
+		"""
+		pass
+
+
+	def addVariableEntry(self, adverseFactor, combinationFactor, ID, resFile=None, eigen=None, harm=None) -> IFSmartCombinationMinMax:
+		r"""
+		Add the specified loadset to the variable contributions  
+		Params:
+			adverseFactor (float): Adverse factor
+			combinationFactor (float): Combination factor, only used when combination type is "Leading and accompanying"
+			ID (object): IFLoadset object, loadset ID or loadset name.
+			resFile (int, optional): default = 0
+			eigen (int, optional): default = -1
+			harm (int, optional): default = -1
+		Returns:
+			IFSmartCombinationMinMax: 
+		"""
+		pass
+
+
+	def setNumberVariables(self, nToConsider) -> IFSmartCombinationMinMax:
+		r"""
+		Set the maximum number of variable loadcases to be considered when performing the combination calculations. When set only the n most onerous effects are considered 
+		Params:
+			nToConsider (int): Specifies the number of variable loadcases to consider. 0 or less = "all"
+		Returns:
+			IFSmartCombinationMinMax: 
+		"""
+		pass
+
+
+	def getNumberVariables(self) -> int:
+		r"""
+		Return the number of variable loadcases to consider set with IFSmartCombinationMinMax.setNumberVariables 
+		Returns:
+			int: 
+		"""
+		pass
+
+
+	def getLoadcaseIDs(self, lcCategory=None) -> list[int]:
+		r"""
+		Return, as an array, the IDs of the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getResultsFileIDs(self, lcCategory=None) -> list[int]:
+		r"""
+		Return, as an array, the result file IDs of the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getEigenvalueIDs(self, lcCategory=None) -> list[int]:
+		r"""
+		Return, as an array, the eigenvalue IDs of the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getHarmonicIDs(self, lcCategory=None) -> list[int]:
+		r"""
+		Return, as an array, the harmonic IDs of the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getBeneficialFactors(self, lcCategory=None) -> list[float]:
+		r"""
+		Return, as an array, the permanent factors applied to the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of float: 
+		"""
+		pass
+
+
+	def getAdverseFactors(self, lcCategory=None) -> list[float]:
+		r"""
+		Return, as an array, the variable factors applied to the loadcases within this combination 
+		Params:
+			lcCategory (int, optional): 0=all loadcases (default) 1 for only permanent loadcases, 2 for only variable loadcases
+		Returns:
+			array of float: 
+		"""
+		pass
+
+
+	def getCombinationFactors(self) -> list[float]:
+		r"""
+		Return, as an array, the combination factors applied to the variable loadcases within this combination 
+		Returns:
+			array of float: 
+		"""
+		pass
+
+
+	def setTreeLocation(self, name, initiallyExpanded=None) -> None:
+		r"""
+		Specifies a folder to act as the last part of the tree location where this loadset will be shown. If the folder does not already exist, it will be created. For example, by calling this function with the word "Special", this loadset would be shown in the tree in "Loadcases/Special". This enables the user to categorise or group together certain loadsets for whatever purpose. Calling with an empty string puts the loadset back where it would normally live. Optionally, you may pass in a boolean to specify whether the new folder is created 'open' or 'closed' - i.e. whether the contents are expanded or not. 
+		Params:
+			name (str): 
+			initiallyExpanded (bool, optional): default true (= open/expanded)
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setTreeParent(self, ID, resFile=None, eigen=None, harm=None) -> IFLoadset:
+		r"""
+		Choose another loadset to act in the treeview as the logical parent of this loadset. In other words, move this loadset within the given loadset in the treeview. This is particularly useful for nesting combinations or envelopes, where only the 'outer' loadset is useful in its own right, but the ones 'within' are needed for calculation purposes.  
+		Params:
+			ID (object): IFLoadset object, loadset ID or loadset name.
+			resFile (int, optional): default = 0
+			eigen (int, optional): default = -1
+			harm (int, optional): default = -1
+		Returns:
+			IFLoadset: 
+		"""
+		pass
+
+
+	def getModificationTime(self, analysisOnly) -> int:
+		r"""
+		Returns the number of seconds between Jan 1st 1970 and the time at which this combination, or any loadset within this combination, was most recently modified. This could be directly (e.g. add/remove loadcase, assignment to loadcase) or indirectly (e.g. assignment to base analysis) There are two possible answers - one excludes assignments of attributes that do not affect the solution (this is the same as the flag that is used internally to know whether the loadcase needs solving or not). The other includes all attributes, even those that do not affect solution. 
+		Params:
+			analysisOnly (bool): if true, the value returned excludes attributes which do not affect solution
+		Returns:
+			int: 
+		"""
+		pass
+
+
 class IFEnvelope(IFLoadset):
 	"""
-	 
+	Legacy envelope provided for backwards compatibility only. Use IFEnvelopeMinMax 
 	"""
 
 	def removeEntries(self) -> IFEnvelope:
@@ -35267,6 +36551,121 @@ class IFEnvelope(IFLoadset):
 	def getModificationTime(self, analysisOnly) -> int:
 		r"""
 		Returns the number of seconds between Jan 1st 1970 and the time at which this envelope, or any loadset within this envelope, was most recently modified. This could be directly (e.g. add/remove loadcase, assignment to loadcase) or indirectly (e.g. assignment to base analysis) There are two possible answers - one excludes assignments of attributes that do not affect the solution (this is the same as the flag that is used internally to know whether the loadcase needs solving or not). The other includes all attributes, even those that do not affect solution. 
+		Params:
+			analysisOnly (bool): if true, the value returned excludes attributes which do not affect solution
+		Returns:
+			int: 
+		"""
+		pass
+
+
+class IFEnvelopeMinMax(IFLoadset):
+	"""
+	 
+	"""
+
+	def removeEntries(self) -> IFEnvelopeMinMax:
+		r"""
+		 
+		Returns:
+			IFEnvelopeMinMax: 
+		"""
+		pass
+
+
+	def addEntry(self, ID, resFile=None, eigen=None, harm=None) -> IFEnvelopeMinMax:
+		r"""
+		Add the specified loadset.  
+		Params:
+			ID (object): IFLoadset object, loadset ID or loadset name.
+			resFile (int, optional): default = 0
+			eigen (int, optional): default = -1
+			harm (int, optional): default = -1
+		Returns:
+			IFEnvelopeMinMax: 
+		"""
+		pass
+
+
+	def addEntries(self, IDs, resFiles=None, eigens=None, harms=None) -> IFEnvelopeMinMax:
+		r"""
+		Add the specified loadsets.  
+		Params:
+			IDs (object): Array of IFLoadset objects, loadset IDs or loadset names.
+			resFiles (array of ints, optional): 
+			eigens (array of ints, optional): 
+			harms (array of ints, optional): 
+		Returns:
+			IFEnvelopeMinMax: 
+		"""
+		pass
+
+
+	def getLoadcaseIDs(self) -> list[int]:
+		r"""
+		Return, as an array, the IDs of the loadcases within this Envelope2 
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getResultsFileIDs(self) -> list[int]:
+		r"""
+		Return, as an array, the result file IDs of the loadcases within this Envelope2 
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getEigenvalueIDs(self) -> list[int]:
+		r"""
+		Return, as an array, the eigenvalue IDs of the loadcases within this Envelope2 
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def getHarmonicIDs(self) -> list[int]:
+		r"""
+		Return, as an array, the harmonic IDs of the loadcases within this Envelope2 
+		Returns:
+			array of ints: 
+		"""
+		pass
+
+
+	def setTreeLocation(self, name, initiallyExpanded=None) -> None:
+		r"""
+		Specifies a folder to act as the last part of the tree location where this loadset will be shown. If the folder does not already exist, it will be created. For example, by calling this function with the word "Special", this loadset would be shown in the tree in "Loadcases/Special". This enables the user to categorise or group together certain loadsets for whatever purpose. Calling with an empty string puts the loadset back where it would normally live. Optionally, you may pass in a boolean to specify whether the new folder is created 'open' or 'closed' - i.e. whether the contents are expanded or not. 
+		Params:
+			name (str): 
+			initiallyExpanded (bool, optional): default true (= open/expanded)
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setTreeParent(self, ID, resFile=None, eigen=None, harm=None) -> IFLoadset:
+		r"""
+		Choose another loadset to act in the treeview as the logical parent of this loadset. In other words, move this loadset within the given loadset in the treeview. This is particularly useful for nesting combinations or Envelope2s, where only the 'outer' loadset is useful in its own right, but the ones 'within' are needed for calculation purposes.  
+		Params:
+			ID (object): IFLoadset object, loadset ID or loadset name.
+			resFile (int, optional): default = 0
+			eigen (int, optional): default = -1
+			harm (int, optional): default = -1
+		Returns:
+			IFLoadset: 
+		"""
+		pass
+
+
+	def getModificationTime(self, analysisOnly) -> int:
+		r"""
+		Returns the number of seconds between Jan 1st 1970 and the time at which this Envelope2, or any loadset within this Envelope2, was most recently modified. This could be directly (e.g. add/remove loadcase, assignment to loadcase) or indirectly (e.g. assignment to base analysis) There are two possible answers - one excludes assignments of attributes that do not affect the solution (this is the same as the flag that is used internally to know whether the loadcase needs solving or not). The other includes all attributes, even those that do not affect solution. 
 		Params:
 			analysisOnly (bool): if true, the value returned excludes attributes which do not affect solution
 		Returns:
@@ -35873,7 +37272,7 @@ class IFLoadsetTargetValues(IFLoadset):
 		Add the specified loadset.  
 		Params:
 			factorType (str): factor type ("Variable" or "Constant")
-			signeType (str): signe type ("Positive only" or "Allow negative")
+			signeType (str): sign type ("Positive only" or "Allow negative")
 			constantFactor (float): multiplier of constant variable (loadset)
 			variableFactor (float): multiplier of variable (loadset)
 			ID (object): IFLoadset object, loadset ID or loadset name. loadset ID
@@ -35929,13 +37328,13 @@ class IFLoadsetTargetValues(IFLoadset):
 		pass
 
 
-	def addTargets(self, types, names, entitys, components, conditions, values) -> IFLoadsetTargetValues:
+	def addTargets(self, types, names, entities, components, conditions, values) -> IFLoadsetTargetValues:
 		r"""
 		Add the specified targets. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			conditions (array of strs): array of target values
 			values (array of float): 
@@ -35945,13 +37344,13 @@ class IFLoadsetTargetValues(IFLoadset):
 		pass
 
 
-	def getTargets(self, types, names, entitys, components, conditions, values) -> IFLoadsetTargetValues:
+	def getTargets(self, types, names, entities, components, conditions, values) -> IFLoadsetTargetValues:
 		r"""
 		Get the specified targets. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			conditions (array of strs): array of target values
 			values (array of float): 
@@ -36057,13 +37456,13 @@ class IFLoadsetTargetValues(IFLoadset):
 		pass
 
 
-	def addOptimisationCriteria(self, types, names, entitys, components, factors) -> IFLoadsetTargetValues:
+	def addOptimisationCriteria(self, types, names, entities, components, factors) -> IFLoadsetTargetValues:
 		r"""
 		Add the specified optimisation criteria set. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36072,13 +37471,13 @@ class IFLoadsetTargetValues(IFLoadset):
 		pass
 
 
-	def getOptimisationCriteria(self, types, names, entitys, components, factors) -> IFLoadsetTargetValues:
+	def getOptimisationCriteria(self, types, names, entities, components, factors) -> IFLoadsetTargetValues:
 		r"""
 		Get the specified optimisation criteria. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36268,13 +37667,13 @@ class IFCableTuningLoadcase(IFLoadset):
 		pass
 
 
-	def addOptimisationCriteria(self, types, names, entitys, components, factors) -> IFCableTuningLoadcase:
+	def addOptimisationCriteria(self, types, names, entities, components, factors) -> IFCableTuningLoadcase:
 		r"""
 		Add the specified optimisation criteria set. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36283,13 +37682,13 @@ class IFCableTuningLoadcase(IFLoadset):
 		pass
 
 
-	def getOptimisationCriteria(self, types, names, entitys, components, factors) -> IFCableTuningLoadcase:
+	def getOptimisationCriteria(self, types, names, entities, components, factors) -> IFCableTuningLoadcase:
 		r"""
 		Get the specified optimisation criteria. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36463,7 +37862,7 @@ class IFCableTuningAnalysis(IFAnalysisBaseClass):
 		Add the specified loadcase. This loadcase will be considered in the optimisation, but are not modified by it.  
 		Params:
 			factorType (str): factor type ("Variable" or "Constant")
-			signeType (str): signe type ("Positive only" or "Allow negative")
+			signeType (str): sign type ("Positive only" or "Allow negative")
 			constantFactor (float): multiplier of constant variable (loadset)
 			variableFactor (float): multiplier of variable (loadset)
 			ID (object): IFLoadset object, loadset ID or loadset name. loadset ID
@@ -36519,13 +37918,13 @@ class IFCableTuningAnalysis(IFAnalysisBaseClass):
 		pass
 
 
-	def addTargets(self, types, names, entitys, components, conditions, values) -> IFCableTuningAnalysis:
+	def addTargets(self, types, names, entities, components, conditions, values) -> IFCableTuningAnalysis:
 		r"""
 		Add the specified targets. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			conditions (array of strs): array of target values
 			values (array of float): 
@@ -36535,13 +37934,13 @@ class IFCableTuningAnalysis(IFAnalysisBaseClass):
 		pass
 
 
-	def getTargets(self, types, names, entitys, components, conditions, values) -> IFCableTuningAnalysis:
+	def getTargets(self, types, names, entities, components, conditions, values) -> IFCableTuningAnalysis:
 		r"""
 		Get the specified targets. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			conditions (array of strs): array of target values
 			values (array of float): 
@@ -36647,13 +38046,13 @@ class IFCableTuningAnalysis(IFAnalysisBaseClass):
 		pass
 
 
-	def addOptimisationCriteria(self, types, names, entitys, components, factors) -> IFCableTuningAnalysis:
+	def addOptimisationCriteria(self, types, names, entities, components, factors) -> IFCableTuningAnalysis:
 		r"""
 		Add the specified optimisation criteria set. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36662,13 +38061,13 @@ class IFCableTuningAnalysis(IFAnalysisBaseClass):
 		pass
 
 
-	def getOptimisationCriteria(self, types, names, entitys, components, factors) -> IFCableTuningAnalysis:
+	def getOptimisationCriteria(self, types, names, entities, components, factors) -> IFCableTuningAnalysis:
 		r"""
 		Get the specified optimisation criteria. 
 		Params:
 			types (array of strs): array of location types
 			names (array of strs): array of location names
-			entitys (array of strs): array of results entities
+			entities (array of strs): array of results entities
 			components (array of strs): array of results components
 			factors (array of float): array of weighting factors
 		Returns:
@@ -36942,7 +38341,7 @@ class IFGraphWizard(IFGraphBase):
 		pass
 
 
-	def setSelectedLoadcases(self, lcArray, lcArrayResFile, lcArrayEigenvalue=None, lcArrayHarmonic=None) -> None:
+	def setSelectedLoadcases(self, lcArray, lcArrayResFile, lcArrayEigenvalue=None, lcArrayHarmonic=None, lcArrayCalcOption=None) -> None:
 		r"""
 		Set the selected loadcases in case of "specified" selection type 
 		Params:
@@ -36950,6 +38349,7 @@ class IFGraphWizard(IFGraphBase):
 			lcArrayResFile (array of load case result file ids or locations): 
 			lcArrayEigenvalue (array of load case eigen value ids, optional): 
 			lcArrayHarmonic (array of load case harmonic ids, optional): 
+			lcArrayCalcOption (array of load case calc options, optional): Defines calc type for envelopes and smart combinations
 		Returns:
 			None: 
 		"""
@@ -37200,18 +38600,51 @@ class IFGraph(IFGraphBase):
 		pass
 
 
+	def defineFromGraphWizard(self, pWizard) -> None:
+		r"""
+		Sets up the graph view, the datasets and the curves from a given graph wizard object 
+		Params:
+			pWizard (IFGraphWizard): Graph wizard object to import
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def extractFromGraphWizard(self, pWizard) -> None:
+		r"""
+		Sets up the graph datasets and the curves from a given graph wizard object assuming the view has already been created. 
+		Params:
+			pWizard (IFGraphWizard): Graph wizard object to import
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def createCurvesFromWizard(self, pWizard) -> None:
+		r"""
+		Sets up the curves from a given graph wizard object assuming the view and dataset have already been created 
+		Params:
+			pWizard (IFGraphWizard): Graph wizard object to import
+		Returns:
+			None: 
+		"""
+		pass
+
+
 class IFPrintResultsWizard(IFAttribute):
 	"""
 	Interface to store and restore settings for printing results 
 	"""
 
-	def showResults(self, once=None) -> IFGridWindow:
+	def showResults(self, once=None) -> IFPrintResultsWindow:
 		r"""
 		Displays the results in Modeller's GUI If 'once' is set to TRUE then the attribute will be temporary and will be deleted as soon as the user closes the result tables 
 		Params:
 			once (bool, optional): 
 		Returns:
-			IFGridWindow: 
+			IFPrintResultsWindow: 
 		"""
 		pass
 
@@ -37227,13 +38660,13 @@ class IFPrintResultsWizard(IFAttribute):
 		pass
 
 
-	def showResultsAndSaveToFile(self, once=None) -> IFGridWindow:
+	def showResultsAndSaveToFile(self, once=None) -> IFPrintResultsWindow:
 		r"""
 		Displays the results in Modeller's GUI and saves the results in the xlsx file set by IFPrintResultsWizard.setFilename. If 'once' is set to TRUE then the attribute will be temporary and will be deleted as soon as the user closes the result tables 
 		Params:
 			once (bool, optional): 
 		Returns:
-			IFGridWindow: 
+			IFPrintResultsWindow: 
 		"""
 		pass
 
@@ -37336,7 +38769,7 @@ class IFPrintResultsWizard(IFAttribute):
 		pass
 
 
-	def setLoadcases(self, lcArrayID, lcArrayResFileID, lcArrayEigenvalueID, lcArrayHarmonicID) -> IFPrintResultsWizard:
+	def setLoadcases(self, lcArrayID, lcArrayResFileID, lcArrayEigenvalueID, lcArrayHarmonicID, lcArrayCalcOption=None) -> IFPrintResultsWizard:
 		r"""
 		Set loadcases 
 		Params:
@@ -37344,6 +38777,7 @@ class IFPrintResultsWizard(IFAttribute):
 			lcArrayResFileID (array of load case result file ids): 
 			lcArrayEigenvalueID (array of load case eigen value ids): 
 			lcArrayHarmonicID (array of load case harmonic ids): 
+			lcArrayCalcOption (array of load case calc options, optional): Defines calc type for envelopes and smart combinations in v24 and later. 0=Max, 1=Min
 		Returns:
 			IFPrintResultsWizard: 
 		"""
@@ -38112,7 +39546,7 @@ class IFSelectLoadsetsDialog(IFDialog):
 		pass
 
 
-	def setLoadsets(self, IDs, resFiles=None, eigens=None, harms=None) -> None:
+	def setLoadsets(self, IDs, resFiles=None, eigens=None, harms=None, calcOptions=None) -> None:
 		r"""
 		Specifies the loadsets to be shown as the initial selection  
 		Params:
@@ -38120,6 +39554,7 @@ class IFSelectLoadsetsDialog(IFDialog):
 			resFiles (array of ints, optional): 
 			eigens (array of ints, optional): 
 			harms (array of ints, optional): 
+			calcOptions (array of ints, optional): . Max=0, Min=1 for smart combs and envelopes
 		Returns:
 			None: 
 		"""
@@ -38137,7 +39572,18 @@ class IFSelectLoadsetsDialog(IFDialog):
 
 	def allowDuplicates(self, allow) -> None:
 		r"""
-		Allow the user to select the same loadcase more than once 
+		Allow / disallow the user to select the same loadcase more than once (the default is to allow duplicates) 
+		Params:
+			allow (bool): 
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def allowAmbiguous(self, allow) -> None:
+		r"""
+		Allow / disallow the user to select a pre-processing loadcase which is known to have ambiguous results, for example those with nonlinear controls or prestress assignments. (the default is to allow ambiguous loadcases) 
 		Params:
 			allow (bool): 
 		Returns:
@@ -38208,6 +39654,26 @@ class IFSelectLoadsetsDialog(IFDialog):
 			visible (bool): 
 		Returns:
 			None: 
+		"""
+		pass
+
+
+	def showMaxMinLoadsets(self, show) -> None:
+		r"""
+		Set to True or False to either display or not the max/min versions of envelopes, smart combinations or basic combinations containing them. 
+		Params:
+			show (bool): 
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def getLoadsetCalcOptions(self) -> list[int]:
+		r"""
+		Retrieves the loadset calculation types which corresponds to the array of loadsets returned by getLoadsets When showMaxMinLoadsets is true this will provide a corresponding array containing the calculation option of the loadset max = 0, or min = 1. For loadsets without this option of when loadsets are displayed by their definition calculation option will be -1 
+		Returns:
+			array of int: 
 		"""
 		pass
 
@@ -41650,11 +43116,11 @@ class IFAttributesLayer(IFVisualiseLayer):
 		pass
 
 
-	def setCrossSectionExag(self, exageration) -> None:
+	def setCrossSectionExag(self, exaggeration) -> None:
 		r"""
 		Specifies the exaggeration applied to cross-sections. This is useful where the cross section is small compared to the model size. E.g. an exaggeration of 200% doubles the size of the cross-section visualisation relative to the model 
 		Params:
-			exageration (float): 
+			exaggeration (float): 
 		Returns:
 			None: 
 		"""
@@ -42156,6 +43622,17 @@ class IFContoursLayer(IFResultsLayer):
 		Sets the title of the contour key 
 		Params:
 			keyTitle (str): title to use
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setKeyFont(self, font) -> None:
+		r"""
+		Sets the font of the contour key 
+		Params:
+			font (str): font to use
 		Returns:
 			None: 
 		"""
@@ -43363,6 +44840,164 @@ class IFStoreyGroup(IFGroup):
 			loadcase (IFLoadcase): The name or ID of a loadcase, or a pointer to a IFLoadcase object. loadcase
 		Returns:
 			array: 
+		"""
+		pass
+
+
+class IFVLOCarriageway(IFDatabaseMember):
+	"""
+	Used in VLO, formed by one or more loadable areas (i.e lane/remaining area) 
+	"""
+
+	def setReferencePath(self, path) -> None:
+		r"""
+		Set the reference path for this carriageway 
+		Params:
+			path (IFReferencePath): The name or ID of a referencepath, or a pointer to a IFReferencePath object. name of the reference path or the path object
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def addLoadableArea(self, name, loadableAreaType, offsetStart, offsetEnd, direction) -> None:
+		r"""
+		Add a loadable area to this carriageway 
+		Params:
+			name (str): the name of the loadable area
+			loadableAreaType (int): 0 for lane, 1 for remaining area
+			offsetStart (float): offset from the reference path to the edge of the loadable area that is the closest to the reference path
+			offsetEnd (float): offset from the reference path to the edge of the loadable area that is the farthest from the reference path
+			direction (int): traffic direction
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setWidth(self, width) -> None:
+		r"""
+		Set the width for this carriageway; the lanes will be defined by the rules in the design code used in VLO 
+		Params:
+			width (float): carriageway width
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def getTotalWidth(self) -> float:
+		r"""
+		Returns the name of this highway 
+		Returns:
+			float: width of this carriageway
+		"""
+		pass
+
+
+	def setDistToCentreline(self, dist) -> None:
+		r"""
+		Set the width for this carriageway; the lanes will be defined by the rules in the design code used in VLO 
+		Params:
+			dist (float): distance from the reference line to the centreline of carriageway
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setName(self, newName) -> None:
+		r"""
+		Sets object name 
+		Params:
+			newName (str): the new name
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setTrafficDirection(self, direction) -> None:
+		r"""
+		Set the traffic direction; applicable only when the lanes are determined by the VLO Design code 
+		Params:
+			direction (int): traffic direction; 0 for Both, 1 for Forward, 2 for Backward
+		Returns:
+			None: 
+		"""
+		pass
+
+
+class IFVLOHighway(IFDatabaseMember):
+	"""
+	Used in VLO, formed by one or more carriageways 
+	"""
+
+	def addCarriageway(self, cway) -> None:
+		r"""
+		Add a carriageway for which the lanes must be specified 
+		Params:
+			cway (IFVLOCarriageway): The name of a vloCarriageway, or a pointer to a IFVLOCarriageway object.
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def setName(self, newName) -> None:
+		r"""
+		Sets object name 
+		Params:
+			newName (str): the new name
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def getName(self) -> str:
+		r"""
+		Returns the name of this highway 
+		Returns:
+			str: name of this rail track layout
+		"""
+		pass
+
+
+	def writeGeometryXMLFile(self, fileName) -> None:
+		r"""
+		Write the definition of the centreline path to the geomerty.xml file used by TLO 
+		Params:
+			fileName (str): name of the file
+		Returns:
+			None: 
+		"""
+		pass
+
+
+	def hasLanesDefined(self) -> bool:
+		r"""
+		Return whether this has a carriageway for which lanes have been defined 
+		Returns:
+			bool: true if this has a carriageway for which lanes have been defined, false otherwise
+		"""
+		pass
+
+
+	def hasTrafficInBothDirections(self) -> bool:
+		r"""
+		Return true if all the lanes inside this highway have the direction of traffic set to 'Both' 
+		Returns:
+			bool: true if all the lanes inside this highway have the direction of traffic set to 'Both', false otherwise
+		"""
+		pass
+
+
+	def getCarriageways(self) -> list[IFVLOCarriageway]:
+		r"""
+		Return an array of the VLO carriageways that are used in this highway 
+		Returns:
+			array of IFVLOCarriageway: Returned array
 		"""
 		pass
 
@@ -45107,6 +46742,18 @@ class IFTLOEnvelopeRun(IFTLORunBase):
 		pass
 
 
+	def getTLOEnvelopesForDesignCase(self, designCaseName, resultEntityName=None) -> list:
+		r"""
+		Return the TLO Envelope with this name 
+		Params:
+			designCaseName (str): design case name for which to get the TLO Envelopes
+			resultEntityName (str, optional): optional; the results entity name which to get the TLO Envelopes
+		Returns:
+			array: of TLO Envelopes created for given design case
+		"""
+		pass
+
+
 	def getActiveTLOEnvelope(self) -> IFLoadset:
 		r"""
 		Return the active TLO Envelope or null if none is set active 
@@ -45161,14 +46808,6 @@ class IFTLOEnvelopeRun(IFTLORunBase):
 		pass
 
 
-class IFVLOEnvelopeRun(IFTLOEnvelopeRun):
-	"""
-	VLO (Vehicle Loading Optimization) envelope run interface 
-	"""
-
-	pass
-
-
 class IFRLOEnvelopeRun(IFTLOEnvelopeRun):
 	"""
 	RLO (Railway Loading Optimization) envelope run interface 
@@ -45190,17 +46829,6 @@ class IFRLOEnvelopeRun(IFTLOEnvelopeRun):
 		Get the railway layout used for this RLO 
 		Returns:
 			IFRailTrackLayout: 
-		"""
-		pass
-
-
-	def writeGeometryXMLFile(self, fileName) -> None:
-		r"""
-		Write the definition of the rail track layout to the geomerty.xml file used by TLO 
-		Params:
-			fileName (str): name of the file
-		Returns:
-			None: 
 		"""
 		pass
 
@@ -45481,17 +47109,6 @@ class IFRLORun(IFVLORun):
 		Get the railway layout used for this RLO 
 		Returns:
 			IFRailTrackLayout: 
-		"""
-		pass
-
-
-	def writeGeometryXMLFile(self, fileName) -> None:
-		r"""
-		Write the definition of the rail track layout to the geomerty.xml file used by TLO 
-		Params:
-			fileName (str): name of the file
-		Returns:
-			None: 
 		"""
 		pass
 
@@ -46358,10 +47975,33 @@ class IFCableShape(IFAttribute):
 		r"""
 		Sets the parameters. 
 		Params:
-			t (int): cable type
+			t (str or int): Cable type can be specified as string (as per dialog) or integer (as per solver reference manual)
 			v (float): cable value
 		Returns:
 			IFCableShape: 
+		"""
+		pass
+
+
+class IFCableMaterial(IFAttribute):
+	"""
+	Cable Material attribute 
+	"""
+
+	def addRow(self, young, poisson, density, thermal, type, rayMass=None, rayStiff=None, temperature=None) -> IFCableMaterial:
+		r"""
+		Adds row to cable material. 
+		Params:
+			young (IFVariationAttr or double): Young's modulus
+			poisson (IFVariationAttr or double): Poisson's ratio
+			density (IFVariationAttr or double): density
+			thermal (IFVariationAttr or double): coeff. thermal expansion
+			type (str): Ernst or Kiureghian
+			rayMass (IFVariationAttr or double, optional): Rayleigh mass damping
+			rayStiff (IFVariationAttr or double, optional): Rayleigh stiffness damping
+			temperature (float, optional): temperature
+		Returns:
+			IFCableMaterial: 
 		"""
 		pass
 
@@ -48076,7 +49716,7 @@ All other objects in the LPI are accessed through these global variables and fun
 			locale (str, optional): If given, the locale in which to make the conversion, examples are similar to those shown in the Windows international settings dialog: "English", "English_United Kingdom", "French", "French_Monaco" etc. The special value of "C" may be used to represent standard US English number formatting If not given, the Windows locale at the time Modeller was launched will be used
 			variablesIn (2d array, optional): If given, an array of variables and values that may appear in the expression. For example, if the array contains just one pair of items, the string "x" and the value 4, then x may be used in the expression, and will be assumed to have the value 4. If the array has two pairs of items "x", 3 and "y","x*2", x and y may both be used in the expression. x will have the value 3 and y the value 6.
 			variablesNeeded (array of strs, optional): If the return code is 2, this argument will be set to be array of the names of the variables that were needed
-			dimensionality (int, optional): Defines the dimensionality of the input string.
+			dimensionality (int, optional): The dimensionality of the input string. If not given, the default is dimensionless. This is needed to be able to parse the input expression if it is in a special format, for example length values given in Imperial units, and to convert the numerical value in a custom unitset if one is provided.
 			unitSet (str, optional): The unit set that we need to convert to (e.g "N,mm,t,s,C"). If it is not given (unitSet = ""), no conversion will occur.
 		Returns:
 			int: Zero if the string could be evaluated to a number. 2 if the string depends on variables that were not given. Other non-zero values are errors.
@@ -48909,13 +50549,13 @@ All other objects in the LPI are accessed through these global variables and fun
 		pass
 
 
-	def createGridWindow(self, nID) -> IFGridWindow:
+	def createGridWindow(self, nID) -> IFLPIGridWindow:
 		r"""
-		Create and return a new IFGridWindow object The window ID allows subsequent retrieval using IFModeller.getGridWindowByID An unused grid window ID can be acquired with IFModeller.nextGridWindowID 
+		Create and return a new IFLPIGridWindow object The window ID allows subsequent retrieval using IFModeller.getGridWindowByID An unused grid window ID can be acquired with IFModeller.nextGridWindowID 
 		Params:
 			nID (int): grid window ID
 		Returns:
-			IFGridWindow: 
+			IFLPIGridWindow: 
 		"""
 		pass
 
@@ -49129,9 +50769,9 @@ All other objects in the LPI are accessed through these global variables and fun
 
 	def createPrestressSolver(self, loadFromPrf=None) -> IFPrestressSolver:
 		r"""
-		Create the prestress solver. This object can create the discrete loads required for tendon MCC TODO: Rules of COM automation say this has to be a VARIANT, not a VARIANTBOOL (or any other type) 
+		Create an instance of a prestress solver. This object can (when asked to) analyse all tendon load assignments, creating and assigning equivalent discrete loads to represent the tendons and all losses. At the end of this process, a prestress solver will automatically save its calculations in the form of a prf file in the "lusas files" folder. Optionally, a solver can subsequently be created to read such a prf file to avoid recalculation. 
 		Params:
-			loadFromPrf (bool, optional): Whether or not the user wants to load the data form an existing prf file
+			loadFromPrf (bool, optional): Whether or not the caller wants to load the data from an existing prf file
 		Returns:
 			IFPrestressSolver: 
 		"""
@@ -49249,12 +50889,12 @@ All other objects in the LPI are accessed through these global variables and fun
 def get_lusas_modeller(showApp = True) -> IFModeller:
 	r"""Connects to a running instance of Lusas Modeller if available or attempts to launch one if not.
 		Params:
-			showApp (bool, optional): Makes Lusas Modeller visible
+			showApp (bool, optional): Sets the visibility of the application
 		Returns:
-			IFModeller : Reference to the running app if successful, None if could not connect
-			"""
+			IFModeller : Reference to the running app if successful, or None if the application is not available.
+	"""
 	import win32com.client as win32
-	app = win32.dynamic.Dispatch('Lusas.Modeller.23.0')
+	app:IFModeller = win32.dynamic.Dispatch('Lusas.Modeller.24.0')
 	if(app is not None):
 		app.enableUI(showApp)
 		app.setVisible(showApp)
