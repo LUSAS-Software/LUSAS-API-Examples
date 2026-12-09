@@ -47,8 +47,8 @@ attr = database.createSupportStructural("Fixed")
 # Restrict all degrees of freedom
 attr.setStructural("R", "R", "R", "R", "R", "R")  # R=Restrained
 
-# Assign on slab points and loadcase 1
-attr.assignTo(surfPoints, 1)
+# Assign on slab points and active loadcase
+attr.assignTo(surfPoints)
 
 
 ######################################################
@@ -58,8 +58,8 @@ attr = database.createSupportStructural("Pinned")
 # Release all rotational degrees of freedom
 attr.setStructural("R", "R", "R", "F", "F", "F")  # F=Free, R=Restrained
 
-# Assign on column top points and loadcase 1
-attr.assignTo(topPoints, 1)
+# Assign on column top points and active loadcase
+attr.assignTo(topPoints)
 
 
 ######################################################
@@ -72,15 +72,15 @@ attr.setStructural("S", "S", "S", "F", "F", "F")
 sType = "Area" # Spring stiffness distribution: "Total" for total stiffness, "Length" for length distribution, "Area" for area distribution
 attr.setSpring(sType, 200, 200, 200, 0, 0, 0, 0, 0, 0)
 
-# Assign on surface and loadcase 1
-attr.assignTo(surface1, 1)
+# Assign on surface and active loadcase
+attr.assignTo(surface1)
 
 
 ######################################################
 ## Create/Assign mesh so that supports are visualised
 
-database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(lines, 1)
-database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1, 1)
+database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(lines)
+database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1)
 database.updateMesh()
 
 

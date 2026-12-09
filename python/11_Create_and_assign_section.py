@@ -51,8 +51,8 @@ sectionNo = 0 # 0 for first section (uniform if no other sections are defined)
 rotation = 1 # Rotation of the section about the local x-axis (1 = 90 degrees)
 beamSection.setFromLibrary("UK Sections", "Universal Beams (BS4)", "305x165x46kg UB", rotation, 0, sectionNo)
 
-# Assign the mesh to the line on loadcase 1
-beamSection.assignTo(line1, 1)
+# Assign the mesh to the line on active loadcase
+beamSection.assignTo(line1)
 
 
 ######################################################
@@ -76,8 +76,8 @@ ez = 0.0 # Distance from the centroid to the top of the section in the z-directi
 sectionNo = 0 # 0 for first section (uniform if no other sections are defined)
 customSection.setBeam(Area, Iyy, Izz, Iyz, J_const, Asz, Asy, ey, ez, sectionNo)
 
-# To assign the mesh to the line on loadcase 1, the following command could be used
-# customSection.assignTo(line1, 1)
+# To assign the mesh to the line on active loadcase, the following command could be used
+# customSection.assignTo(line1)
 
 
 ######################################################
@@ -96,8 +96,8 @@ paramSection = database.createGeometricLine("LGeo1")
 paramSection.setValue("elementType", "3D Thick Beam")
 paramSection.setFromLibrary("Utilities", "", "Sct1", 0, 0, 0)
 
-# To assign the mesh to the line on loadcase 1, the following command could be used
-# paramSection.assignTo(line1, 1)
+# To assign the mesh to the line on active loadcase, the following command could be used
+# paramSection.assignTo(line1)
 
 
 ######################################################
@@ -110,15 +110,15 @@ t = 0.1 # Thickness
 ec = 0.0 # Eccentricity
 thicknessAttr.setSurface(t, ec)
 
-# Assign thickness to the surface on loadcase 1
-thicknessAttr.assignTo(surface1, 1)
+# Assign thickness to the surface on active loadcase
+thicknessAttr.assignTo(surface1)
 
 
 ######################################################
 ## Create/Assign mesh and enable fleshing to draw sections
 
-database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(line1, 1)
-database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1, 1)
+database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(line1)
+database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1)
 database.updateMesh()
 
 lusas.view().attributes().setVisible(True)

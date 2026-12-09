@@ -64,8 +64,8 @@ Call steel_material_attr2.createValue("Standard", 0, 0, 0, 0, 0, 0, 0).setValue(
 Call steel_material_attr2.createValue("Material", 0, 0, 0, 0, 0, 0, 0).setValue("Material", "Steel - Structural")
 Call steel_material_attr2.createValue("Grade", 0, 0, 0, 0, 0, 0, 0).setValue("Grade", "Ungraded")
 
-' Assign material to the line on loadcase 1
-Call steel_material_attr2.assignTo(line1, 1)
+' Assign material to the line on active loadcase
+Call steel_material_attr2.assignTo(line1)
 
 
 '#####################################################
@@ -101,8 +101,8 @@ Call concrete_material_attr.setValueDescription("fctm", "Mean value of axial ten
 Call concrete_material_attr.setValueDescription("ecu3", "Ultimate compressive strain limit 3", False)
 Call concrete_material_attr.setValueDescription("E3", "Modulus of elasticity 3", False)
 
-' Assign material to the surface on loadcase 1
-Call concrete_material_attr.assignTo(surfaces1, 1)
+' Assign material to the surface on active loadcase
+Call concrete_material_attr.assignTo(surfaces1)
 
 
 '##############################################################################

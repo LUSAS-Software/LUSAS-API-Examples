@@ -67,15 +67,15 @@ name = "Steel from library"
 steel_material_attr2 : IFMaterialIsotropic = steel_material_attr.createCopy(name)
 
 # Set library details on material (so that it is recognised as a library material) as values saved on the attribute
-steel_material_attr2.setDefinitionMenuID(1, isRelativeID=True) # Set the material library dialog as the attribute editing dialog
+steel_material_attr2.setDefinitionMenuID(1, None, True) # Set the material library dialog as the attribute editing dialog
 steel_material_attr2.setDescription("Ungraded | Steel - Structural | EN1993-1-1:2005") # Attribute description (optional)
 steel_material_attr2.createValue("Region", 0, 0, 0, 0, 0, 0, 0).setValue("Region", "UK")
 steel_material_attr2.createValue("Standard", 0, 0, 0, 0, 0, 0, 0).setValue("Standard", "EN1993-1-1:2005")
 steel_material_attr2.createValue("Material", 0, 0, 0, 0, 0, 0, 0).setValue("Material", "Steel - Structural")
 steel_material_attr2.createValue("Grade", 0, 0, 0, 0, 0, 0, 0).setValue("Grade", "Ungraded")
 
-# Assign material to the line on loadcase 1
-steel_material_attr2.assignTo(line1, 1)
+# Assign material to the line on active loadcase
+steel_material_attr2.assignTo(line1)
 
 
 ######################################################
@@ -91,7 +91,7 @@ concrete_material_attr = database.createIsotropicMaterial(name, E_mod, nu, densi
 concrete_material_attr.setValue("alpha", alpha)
 
 # Optionally, set library details on material (so that it is recognised as a library material) as values saved on the attribute
-concrete_material_attr.setDefinitionMenuID(1, isRelativeID=True)
+concrete_material_attr.setDefinitionMenuID(1, None, True)
 concrete_material_attr.setDescription("C40/50 | Concrete | EN1992-1-1:2004/2014")
 concrete_material_attr.createValue("Grade").setValue("Grade", "C40/50")
 concrete_material_attr.createValue("Region").setValue("Region", "Europe")
@@ -111,8 +111,8 @@ concrete_material_attr.setValueDescription("fctm", "Mean value of axial tensile 
 concrete_material_attr.setValueDescription("ecu3", "Ultimate compressive strain limit 3", False)
 concrete_material_attr.setValueDescription("E3", "Modulus of elasticity 3", False)
 
-# Assign material to the surface on loadcase 1
-concrete_material_attr.assignTo(surface1, 1)
+# Assign material to the surface on active loadcase
+concrete_material_attr.assignTo(surface1)
 
 
 ######################################################

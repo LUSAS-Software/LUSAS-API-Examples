@@ -37,24 +37,24 @@ database.setModelUnits(lusas.getUnitSet("N,m,kg,s,C"))
 line1 = Helpers.create_line_by_coordinates(0.0, 1.0, 0.0, 5.0, 1.0, 0.0)
 
 # Mesh
-mesh = database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1, 1)
+mesh = database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1)
 database.updateMesh()
 
 # Rectangular section
 database.createParametricSection("Sct1").setType("Rectangular Solid").setDimensions(["B", "D"], [0.4, 0.6])
 paramSection = database.createGeometricLine("LGeo1").setFromLibrary("Utilities", "", "Sct1", 0, 0, 0)
 paramSection.setValue("elementType", "3D Thick Beam")
-paramSection.assignTo(line1, 1)
+paramSection.assignTo(line1)
 
 # Concrete material
-database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1, 1)
+database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1)
 
 # Pin supports at line ends
 line_ends_objectset = lusas.newObjectSet().add([line1.getStartPoint(), line1.getEndPoint()])
-database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(line_ends_objectset, 1)
+database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(line_ends_objectset)
 
 # Apply UDL
-database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1, 1)
+database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1)
 
 
 # Solve and set the contour layer to show the user defined result "isCracked" with a two tone contour plot

@@ -33,19 +33,19 @@ Call database.setModelUnits(getUnitSet("N,m,kg,s,C"))
 ' Create a new line in the model
 Set line1 = create_line_by_coordinates(0.0, 1.0, 0.0, 5.0, 1.0, 0.0)
 ' Mesh
-Call database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1, 1)
+Call database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1)
 Call database.updateMesh()
 ' Rectangular section
 Call database.createParametricSection("Sct1").setType("Rectangular Solid").setDimensions(Array("B", "D"), Array(0.4, 0.6))
 Set paramSection = database.createGeometricLine("LGeo1").setFromLibrary("Utilities", "", "Sct1", 0, 0, 0)
 Call paramSection.setValue("elementType", "3D Thick Beam")
-Call paramSection.assignTo(line1, 1)
+Call paramSection.assignTo(line1)
 ' Concrete material
-Call database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1, 1)
+Call database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1)
 ' Pin supports at line ends
-Call database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(newObjectSet().add(Array(line1.getStartPoint(), line1.getEndPoint())), 1)
+Call database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(newObjectSet().add(Array(line1.getStartPoint(), line1.getEndPoint())))
 ' UDL
-Call database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1, 1)
+Call database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1)
 
 
 '###################################################################
@@ -114,7 +114,7 @@ For Each concrete_type In fctm_dict.Keys
 Next
 
 ' Assign first design attribute to the line (beam) element
-Call database.getAttribute("Design", "fctm 2.21 MPa").assignTo(line1, 1)
+Call database.getAttribute("Design", "fctm 2.21 MPa").assignTo(line1)
 
 
 '## Create User Defined Result that read the design attribute fctm values and calculate if the section is cracked

@@ -46,8 +46,8 @@ lineMeshAttr = database.createMeshLine("Beam Mesh")
 # Set the element type and size of elements BMI21 = 2Node thick beam elements, 1 = 1m length (set model units)
 lineMeshAttr.setSize("BMI21", 1)
 
-# Assign the mesh to the line on loadcase 1
-lineMeshAttr.assignTo(line1, 1)
+# Assign the mesh to the line on active loadcase
+lineMeshAttr.assignTo(line1)
 
 
 ######################################################
@@ -57,8 +57,8 @@ surfMeshAttr = database.createMeshSurface("Shell Mesh")
 # 0 divisions in the u and v directions for automatic meshing
 surfMeshAttr.setRegular("QTS4", 0, 0, True)
 
-# Assign the mesh to the surface on loadcase 1
-surfMeshAttr.assignTo(surface1, 1)
+# Assign the mesh to the surface on active loadcase
+surfMeshAttr.assignTo(surface1)
 
 
 ######################################################

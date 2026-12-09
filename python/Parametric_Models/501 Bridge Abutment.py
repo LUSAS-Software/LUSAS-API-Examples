@@ -197,14 +197,14 @@ try:
     # Create Surface (shell) mesh
     surfMeshAttr = database.createMeshSurface("Shell Mesh")
     surfMeshAttr.setRegular("QPN8", 0, 0, True)
-    # Assign the mesh to the surface on loadcase 1
-    surfMeshAttr.assignTo([surface1, surface2, surface3], 1)
+    # Assign the mesh to the surface on active loadcase
+    surfMeshAttr.assignTo([surface1, surface2, surface3])
 
     print("Creating line meshes for wall and other lines...")              
     #Surface 1
     surfLines1 : 'list[IFLine]'= lusas.newObjectSet().add(surface1).addLOF("Lines").getObjects("Line")
     line_mesh_attr = database.createMeshLine("EL 1").setSize("NULL",0.5)
-    line_mesh_attr.assignTo(surfLines1, 1)
+    line_mesh_attr.assignTo(surfLines1)
     
     #Surface 2
     surfLines2:'list[IFLine]' = lusas.newObjectSet().add(surface2).addLOF("Lines").getObjects("Line")
@@ -212,11 +212,11 @@ try:
     line_mesh_attr = database.createMeshLine("EL 1").setSize("NULL",0.5)
     for line in surfLines2:
         if line.getStartPoint().getX() == w-d-b and line.getEndPoint().getX() == w-d:
-            wall_mesh_attr.assignTo(line, 1) 
+            wall_mesh_attr.assignTo(line) 
         elif line.getStartPoint().getX()== w-d and line.getEndPoint().getX() == w-d-b:
-            wall_mesh_attr.assignTo(line, 1) 
+            wall_mesh_attr.assignTo(line) 
         else:
-            line_mesh_attr.assignTo(line, 1) 
+            line_mesh_attr.assignTo(line) 
     
     #Surface 3
     surfLines3: 'list[IFLine]' = lusas.newObjectSet().add(surface3).addLOF("Lines").getObjects("Line")
@@ -225,11 +225,11 @@ try:
     for line in surfLines3:
         if line.getStartPoint().getX() ==w-d or line.getEndPoint().getX()==w-d:
             if line.getStartPoint().getX()!=w-d+f and line.getEndPoint().getX()!=w-d+f:
-                wall_mesh_attr.assignTo(line, 1)
+                wall_mesh_attr.assignTo(line)
             else:
-                line_mesh_attr.assignTo(line, 1)  
+                line_mesh_attr.assignTo(line)  
         else:
-            line_mesh_attr.assignTo(line, 1)  
+            line_mesh_attr.assignTo(line)  
 
     # Update the mesh to apply the changes
     print("Updating mesh...")
@@ -245,15 +245,15 @@ try:
     # Assign support attributes
     for line in surfLines1:
         if line.getStartPoint().getY() == 0.0 and line.getEndPoint().getY()== 0.0:
-            fix_xy_support_attr.assignTo (line,1) 
+            fix_xy_support_attr.assignTo (line) 
         elif line.getStartPoint().getX() == 0.0 and line.getEndPoint().getX()== 0.0:
-            fix_x_support_attr.assignTo(line,1)
+            fix_x_support_attr.assignTo(line)
         elif line.getStartPoint().getX() == w and line.getEndPoint().getX()== w:
-            fix_x_support_attr.assignTo(line,1) 
+            fix_x_support_attr.assignTo(line) 
 
     for line in surfLines3:
         if line.getStartPoint().getX() == w and line.getEndPoint().getX()== w:
-            fix_x_support_attr.assignTo (line,1)   
+            fix_x_support_attr.assignTo (line)   
     # End of supports ############################   
 
     # Materials ##################################
@@ -277,8 +277,8 @@ try:
     # Ko Initialisation
     material_attr.addKoElasticRow(0.0, K0)
 
-    # Assign material to the surfaces on loadcase 1
-    material_attr.assignTo([surface1, surface2, surface3], 1)
+    # Assign material to the surfaces on active loadcase
+    material_attr.assignTo([surface1, surface2, surface3])
     
     print("Creating concrete material...")
     # Abutment - Create concrete material attribute with properties
@@ -290,17 +290,17 @@ try:
     concrete_material_attr = database.createIsotropicMaterial(name, E_mod, nu, density)
     concrete_material_attr.setValue("alpha", alpha)
     
-    # Assign material to the lines on loadcase 1
+    # Assign material to the lines on active loadcase
     for line in surfLines2:
         if line.getStartPoint().getX() == w-d-b and line.getEndPoint().getX() == w-d:
-            concrete_material_attr.assignTo(line, 1) 
+            concrete_material_attr.assignTo(line) 
         elif line.getStartPoint().getX()== w-d and line.getEndPoint().getX() == w-d-b:
-            concrete_material_attr.assignTo(line, 1) 
+            concrete_material_attr.assignTo(line) 
         
     for line in surfLines3:
         if line.getStartPoint().getX() ==w-d or line.getEndPoint().getX()==w-d:
             if line.getStartPoint().getX()!=w-d+f and line.getEndPoint().getX()!=w-d+f:
-                concrete_material_attr.assignTo(line, 1)
+                concrete_material_attr.assignTo(line)
     # End of Material #################################
 
     # Geometric #######################################
@@ -312,14 +312,14 @@ try:
     # Assigning
     for line in surfLines2:
         if line.getStartPoint().getX() == w-d-b and line.getEndPoint().getX() == w-d:
-            geomAttr.assignTo(line, 1) 
+            geomAttr.assignTo(line) 
         elif line.getStartPoint().getX()== w-d and line.getEndPoint().getX() == w-d-b:
-            geomAttr.assignTo(line, 1) 
+            geomAttr.assignTo(line) 
         
     for line in surfLines3:
         if line.getStartPoint().getX() ==w-d or line.getEndPoint().getX()==w-d:
             if line.getStartPoint().getX()!=w-d+f and line.getEndPoint().getX()!=w-d+f:
-                geomAttr.assignTo(line, 1)
+                geomAttr.assignTo(line)
     # End of geometric #####################
 
     # Loading ##############################
@@ -333,7 +333,7 @@ try:
     distrLoadAttr.setGlobalDistributed(distrType, wx, wy)
 
     # Assignment
-    distrLoadAttr.assignTo(surfLines3[2], 1)
+    distrLoadAttr.assignTo(surfLines3[2])
     # End of loading ########################
 
     # Setup initial loadcase

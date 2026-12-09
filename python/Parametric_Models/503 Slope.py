@@ -202,8 +202,8 @@ print("Creating surface mesh...")
 # Create Surface (shell) mesh
 surfMeshAttr = database.createMeshSurface("Shell Mesh")
 surfMeshAttr.setIrregular("QPN8", meshSize)
-# Assign the mesh to the surface on loadcase 1
-surfMeshAttr.assignTo(surface1, 1)
+# Assign the mesh to the surface on active loadcase
+surfMeshAttr.assignTo(surface1)
 
 # Update the mesh to apply the changes
 print("Updating mesh...")
@@ -221,11 +221,11 @@ fix_x_support_attr = database.createSupportStructural("FixX").setStructural("R",
 surfLines1 : "list[IFLine]" = lusas.newObjectSet().add(surface1).addLOF("Lines").getObjects("Line")
 for i, line in enumerate(surfLines1):
     if line.getStartPoint().getY() == 0.0 and line.getEndPoint().getY() == 0.0:
-        fix_xy_support_attr.assignTo (line, 1)
+        fix_xy_support_attr.assignTo (line)
     elif line.getStartPoint().getX() == 0.0 and line.getEndPoint().getX() == 0.0:
-        fix_x_support_attr.assignTo(line, 1)
+        fix_x_support_attr.assignTo(line)
     elif line.getStartPoint().getX() >= total_width and line.getEndPoint().getX() >= total_width:
-        fix_x_support_attr.assignTo(line, 1)
+        fix_x_support_attr.assignTo(line)
 # End of supports ############################
 
 # Materials ##################################
@@ -247,8 +247,8 @@ material_attr.setValue("alpha", alpha)
 material_attr.addPlasticModifiedMohrCoulomb("No", friction, dilatancy, 0, dmpfactor)
 material_attr.addModifiedMohrCoulombCohesion(0, cohesion)
 
-# Assign material to the surfaces on loadcase 1
-material_attr.assignTo([surface1], 1)       
+# Assign material to the surfaces on active loadcase
+material_attr.assignTo([surface1])       
 # End of Material #################################
 
 # Loading ##############################
@@ -262,7 +262,7 @@ distrLoadAttr = database.createLoadingGlobalDistributed("GlbD2")
 distrLoadAttr.setGlobalDistributed(distrType, wx, wy)
 
 # Assignment
-distrLoadAttr.assignTo(surfLines1[1], 1)
+distrLoadAttr.assignTo(surfLines1[1])
 # End of loading ########################
 
 # Setup initial loadcase

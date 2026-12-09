@@ -49,8 +49,8 @@ Mz = 0.0 ' Moment about Z axis
 Set pointLoadAttr = database.createLoadingConcentrated("Example Vertical Point Load")
 Call pointLoadAttr.setConcentrated(Fx, Fy, Fz, Mx, My, Mz)
 
-' Assign on all column top points for loadcase 1
-Call pointLoadAttr.assignTo(topPoints, 1)
+' Assign on all column top points for active loadcase
+Call pointLoadAttr.assignTo(topPoints)
 
 
 '#####################################################
@@ -64,15 +64,15 @@ wz = -100.0 ' Load in Z direction (negative value = downwards)
 Set distrLoadAttr = database.createLoadingGlobalDistributed("GlbD2")
 Call distrLoadAttr.setGlobalDistributed(distrType, wx, wy, wz)
 
-' Assign on slab for loadcase 1
-Call distrLoadAttr.assignTo(surfPoints, 1)
+' Assign on slab for active loadcase
+Call distrLoadAttr.assignTo(surfPoints)
 
 
 '#####################################################
 '# Create/Assign mesh so that loads are visualised
 
-Call database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(lines, 1)
-Call database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1, 1)
+Call database.createMeshLine("Dummy Line Mesh").setSize("BMI21", 1).assignTo(lines)
+Call database.createMeshSurface("Dummy Surface Mesh").setRegular("QTS4", 0, 0, True).assignTo(surface1)
 Call database.updateMesh()
 
 

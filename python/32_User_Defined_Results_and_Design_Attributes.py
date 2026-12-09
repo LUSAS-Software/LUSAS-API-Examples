@@ -45,21 +45,21 @@ database.setVerticalDir("Z")
 # Set units to N and m
 database.setModelUnits(lusas.getUnitSet("N,m,kg,s,C"))
 # Create a new line in the model
-line1 = Helpers.create_line_by_coordinates(0.0, 1.0, 0.0, 5.0, 1.0, 0.0)
+line1 = helpers.create_line_by_coordinates(0.0, 1.0, 0.0, 5.0, 1.0, 0.0)
 # Mesh
-database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1, 1)
+database.createMeshLine("Beam Mesh").setSize("BMI21", 1).assignTo(line1)
 database.updateMesh()
 # Rectangular section
 database.createParametricSection("Sct1").setType("Rectangular Solid").setDimensions(["B", "D"], [0.4, 0.6])
 paramSection = database.createGeometricLine("LGeo1").setFromLibrary("Utilities", "", "Sct1", 0, 0, 0)
 paramSection.setValue("elementType", "3D Thick Beam")
-paramSection.assignTo(line1, 1)
+paramSection.assignTo(line1)
 # Concrete material
-database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1, 1)
+database.createIsotropicMaterial("Concrete", 35.0E9, 0.2, 2.54842E3).assignTo(line1)
 # Pin supports at line ends
-database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(lusas.newObjectSet().add([line1.getStartPoint(), line1.getEndPoint()]), 1)
+database.createSupportStructural("Pinned").setStructural("R", "R", "R", "F", "F", "F").assignTo(lusas.newObjectSet().add([line1.getStartPoint(), line1.getEndPoint()]))
 # UDL
-database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1, 1)
+database.createLoadingGlobalDistributed("GlbD1").setGlobalDistributed("Length", 0, 0, -4000 * 2).assignTo(line1)
 
 
 ####################################################################
@@ -121,7 +121,7 @@ for concrete_type, fctm in fctm_dict.items():
     fctm_attr.setValue("fctm", fctm_in_model_units)
 
 # Assign first design attribute to the line (beam) element
-database.getAttribute("Design", "fctm 2.21 MPa").assignTo(line1, 1)
+database.getAttribute("Design", "fctm 2.21 MPa").assignTo(line1)
 
 
 ## Create User Defined Result that read the design attribute fctm values and calculate if the section is cracked:

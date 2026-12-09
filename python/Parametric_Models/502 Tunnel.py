@@ -328,7 +328,7 @@ def apply_mesh_attributes(tunnel_surface : 'IFSurface', refined_zones: dict[str,
 
     surf_mesh = database.createMeshSurface("Shell Mesh")
     surf_mesh.setRegular("QPN8", 0, 0, True)  # 8-node quadrilateral elements
-    surf_mesh.assignTo(database.getObjects("Surfaces"), 1)
+    surf_mesh.assignTo(database.getObjects("Surfaces"))
     
     # ===== FINE MESH FOR REFINED ZONES =====
     print("Applying fine mesh (2m) to refined zones...")
